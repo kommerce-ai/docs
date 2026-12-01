@@ -19,3 +19,7 @@ images/CAPTURE-LIST.md
 images/_wip/
 *.wip.png
 *.wip.jpg
+
+# Design specs. Same reason as AGENTS.md: a .md file here is not auto-ignored
+# and would deploy as a public page. These are internal working documents.
+docs/specs/
