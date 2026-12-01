@@ -9,10 +9,6 @@ This is the connection that gives Claude the account: the brand guide, the produ
 
 It is the same product with the same rules. Nothing you can do through Claude bypasses a gate the app would have applied.
 
-<Warning>
-  **Operator accounts only.** A brand login cannot connect. It is told *"This account cannot connect Claude."* Brand access is in the plan but has not shipped, so do not tell a client they can connect yet.
-</Warning>
-
 ## Connecting
 
 Add Kommerce as a connector in Claude and complete sign-in. You are asked to approve what the connection may do:
@@ -26,13 +22,12 @@ Add Kommerce as a connector in Claude and complete sign-in. You are asked to app
 
 ### If sign-in fails
 
-Three messages tell you which side the problem is on.
+Two messages tell you which side the problem is on.
 
 | Message | Means | Do |
 | --- | --- | --- |
 | *"Could not reach Kommerce."* | Network | Check your connection and start again from Claude |
 | *"Could not check this account."* | Kommerce side | Wait a minute and start again from Claude |
-| *"This account cannot connect Claude."* | Not an operator account | Sign in with an operator account |
 
 ## Say which brand first
 

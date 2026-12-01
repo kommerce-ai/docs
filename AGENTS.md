@@ -58,6 +58,9 @@ Full workflow and the outstanding shot list live in `images/CAPTURE-LIST.md` (no
 - **Do not publish pricing.** Pricing depends on scope and is set on the call by design. Do not infer, estimate, or reproduce numbers.
 - **Do not invent metrics, results, or case studies.** No CAC figures, ROAS claims, or client names unless supplied and approved.
 - **Do not document an SDK, CLI, or self-serve signup.** None exist; onboarding runs through a call.
-- **The MCP connection is real.** It is operator-only — brand logins are refused — so never tell a client they can connect.
+- **The MCP connection is real**, and brands can connect it as well as operators. The earlier
+  "operator-only, brand logins are refused" note here was wrong; it was corrected by the product
+  owner on 2026-12-01 and removed from `/setup/kommerce-mcp`. What a brand account sees and may
+  do through the connection is not documented — do not describe it until it is confirmed.
 - Do not add integrations to the documented stack (Shopify, Meta, Google, TikTok, Slack, ClickUp) without confirmation.
 - Verify claims against [usekommerce.com](https://usekommerce.com) before publishing. When a detail cannot be verified, leave it out rather than hedging in public copy.
