@@ -9,12 +9,26 @@ Static ads are the cheapest way to find out whether a new angle sells. This page
 
 It takes two sittings. The first ends with finished statics on the board. The second ends with ads live and the engine watching the money.
 
-## Before you start
+## Prerequisites and setup
 
-- **The brand is set up in Kommerce**, with personas, products and unit economics filled in. Everything downstream reads from those.
-- **The brand has a Figma creative board.** Boards are built once, at onboarding. This run adds a test to a board that already exists; it never builds one.
-- **Claude has both connections**, Kommerce and Figma. The Kommerce connection is for operators only, so brand logins are refused.
-- **There is enough in the wallet** for the images you are about to make.
+Four things have to be true before any of this runs. Each is set up once, and each has its own page.
+
+<CardGroup cols={2}>
+  <Card title="1. Connect Claude to Kommerce" icon="plug" href="/setup/kommerce-mcp">
+    The account itself: brand guide, products, past tests, Meta performance. Operator accounts only.
+  </Card>
+  <Card title="2. Connect Claude to Figma" icon="pen-ruler" href="/setup/figma-mcp">
+    The remote server, not the desktop one, and a Full seat on the team that owns the board.
+  </Card>
+  <Card title="3. Set up the brand in Kommerce" icon="box" href="/setup/brand-setup">
+    Products with real descriptions and photos, Meta verified, and a true break-even bar.
+  </Card>
+  <Card title="4. Generate the brand's Figma board" icon="table-cells" href="/setup/figma-board">
+    Built once, in one sitting. Every test after that is appended to it.
+  </Card>
+</CardGroup>
+
+One thing that is not setup and is worth checking each time: there has to be enough in the wallet for the images you are about to make.
 
 ## Step 1. Plan the test and write the brief
 
@@ -23,6 +37,8 @@ Ask Claude to plan a statics test for the brand, and the brief builder reads the
 Every label it uses comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one. Every line in the hypothesis and the evidence carries a tag saying where it came from, and a line with no tag does not make it in.
 
 Then it stops and confirms the strategy with you, in two rounds.
+
+{/* SCREENSHOT: step1-strategy-check — the two-round strategy question in Claude, demo brand. See images/CAPTURE-LIST.md */}
 
 | Round | What you choose |
 | --- | --- |
@@ -45,6 +61,8 @@ It reads the board's earlier tests and the brand's own briefs for reference, the
   **Generation is quoted before it spends.** You see the image count and the dollar figure, and nothing moves until you confirm. Every edit and every reroll is its own quote. The wallet is a hard ceiling: a run that would take you past it is refused outright, never half-finished.
 </Warning>
 
+{/* SCREENSHOT: step2-ad-statics-page — the finished statics on the Ad Statics page, demo brand. See images/CAPTURE-LIST.md */}
+
 Nothing reaches Kommerce or Meta from this step. The default is Figma only. Saving the test and its briefs into Kommerce is a separate yes.
 
 ## Step 3. Launch it paused
@@ -53,6 +71,8 @@ Import the approved statics, create the test as a draft, write a brief against e
 
 Publishing plans first. Claude shows you the campaign, the ad sets and the ads it is about to create, and applies that plan only once you have seen it.
 
+{/* SCREENSHOT: step3-publish-plan — the publish plan before it is applied, demo brand. See images/CAPTURE-LIST.md */}
+
 <Warning>
   **Ads are created paused.** Turning spend on takes three things at once: the brand has to allow live changes from the connection, a person has to approve the plan through its link, and there has to be room under the brand's daily cap. Until all three hold, nothing spends.
 </Warning>
@@ -60,6 +80,8 @@ Publishing plans first. Claude shows you the campaign, the ad sets and the ads i
 ## Step 4. Watch it and move the money
 
 Set the test's daily ceiling and turn the engine on in shadow mode.
+
+{/* SCREENSHOT: step4-shadow-proposals — the engine's logged proposals in shadow mode, demo brand. See images/CAPTURE-LIST.md */}
 
 How it funds each idea and judges it:
 

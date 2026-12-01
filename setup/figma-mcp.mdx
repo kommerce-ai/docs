@@ -1,0 +1,41 @@
+---
+title: "Connect Claude to Figma"
+sidebarTitle: "2. Connect Figma"
+description: "The connection that lets Claude build on the creative board. Use the remote server, not the desktop one."
+public: true
+---
+
+Figma is where the statics are actually built. Claude reads the brand's board, places backplates, and assembles finished ads from the board's own components.
+
+## Use the remote server
+
+Figma offers two MCP servers, and only one of them works for this.
+
+| | Remote | Desktop |
+| --- | --- | --- |
+| Where it runs | Figma's hosted endpoint | Locally, through the Figma desktop app |
+| Needs the desktop app | No | Yes |
+| **Can write to the canvas** | **Yes** | **No** |
+
+Everything in this workflow writes to the canvas. The desktop server cannot, so the remote server is the one to connect.
+
+<Warning>
+  **Writing outside your own drafts needs a Full seat.** A View seat can read a board and never edit one, so the board generator and the static generator will both stall. Check your seat on the team that owns the brand's board, not just on your personal account.
+</Warning>
+
+## Connecting
+
+Add Figma in Claude's [connector directory](https://claude.ai/directory/connectors/figma) and sign in to Figma when prompted. Figma's own [remote server guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) covers the same step and is the page to check if the directory entry has moved.
+
+{/* SCREENSHOT: figma-connector-signin — the Figma sign-in prompt raised by Claude. See images/CAPTURE-LIST.md */}
+
+Figma's documentation does not publish a Claude desktop click path, and it changes. Follow the directory entry rather than a procedure written down here.
+
+## Check it worked
+
+Ask Claude which Figma teams you belong to. It should name them, and you should see a Full seat on the team holding the brand's board.
+
+## Two things to know before you start
+
+- **Claude cannot browse a Figma project folder.** It has no way to list the files in one, so you paste board links when a skill asks for them.
+- **Keep the Claude desktop app open and online.** Image uploads to Figma go through it. If it drops, a board build stops partway.

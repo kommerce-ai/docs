@@ -1,0 +1,71 @@
+---
+title: "Generate the brand's Figma board"
+sidebarTitle: "4. Generate the board"
+description: "A one-time build. Every test afterwards is appended to the board this produces."
+public: true
+---
+
+Every brand gets one creative board, built once. The static generator appends a test to it; it never builds one. If the brand has no board, this is the step that has to happen first.
+
+Budget one sitting, roughly one to two hours, with a person present throughout. Two points need a yes partway through.
+
+## Before you start
+
+| You need | Why |
+| --- | --- |
+| **The brand name, as it appears in Kommerce** | The board is filled from that brand's record |
+| **Reference board links, pasted** | Claude cannot list a Figma project folder, so it cannot find them itself |
+| **A Figma team where you hold a Full seat** | A View seat cannot edit, and the build stops at the first write |
+| **A decision: Figma only, or also saved in Kommerce** | The default is Figma only |
+| **The Claude desktop app open and online** | Every image upload goes through it |
+
+Give all of it in one message and the build runs without stopping to ask.
+
+## What it builds
+
+The board copies the page structure of an existing client board and fills it with the brand's own data: real images, logo, brand book, components, Meta ad library and asset library.
+
+```
+Cover
+—— Context Engine
+Brand Book
+Components
+Meta Ad Library
+Asset Library
+—— Creative Outputs
+Ad Statics
+Archives
+```
+
+The two divider pages and Archives stay empty. Brand Book holds four frames side by side: mood board, brand guidelines, foundations, and mood board detail.
+
+It ends with one test already on the board: briefs, backplates generated through Kommerce, and finished ads placed in Figma. That test is the model every later test is appended against.
+
+{/* SCREENSHOT: figma-board-pages — the finished page list in the Figma sidebar, demo brand only. See images/CAPTURE-LIST.md */}
+
+## Where it reads from
+
+| Source | What it takes |
+| --- | --- |
+| **Kommerce brand record** | Voice, palette, typography, logo, photography direction, approved claims and offers, and the things the brand may never say or show |
+| **Kommerce tests and patterns** | What has already been run and which angles are working |
+| **The brand's Meta account** | Lifetime static performance, grouped by image, with spend and orders per picture |
+| **The brand's own website** | Real product imagery |
+
+Every word placed on the board has to pass the brand guide. The guide's banned claims and banned imagery are enforced, not advisory.
+
+## The two gates
+
+<Warning>
+  **Spending from the wallet.** Generating backplates returns a quote first: the image count and the dollars. Nothing moves until you say yes. Generated images are also added to the brand's Kommerce creative library, which is part of the same ask.
+</Warning>
+
+<Warning>
+  **Saving anything to Kommerce beyond the generated images.** Tests and briefs are saved only if you chose that at the start. The default is Figma only, and "not in Kommerce" means no test record is created or kept.
+</Warning>
+
+This build never publishes to Meta, never unpauses an ad, and never changes a live test.
+
+## Once it exists
+
+The board is done. From here on, each new test is appended to it by the static generator, which reads the board's earlier tests for reference and reuses its components. Nothing rebuilds the board, and nothing edits a test section that is already on it.

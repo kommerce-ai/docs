@@ -1,32 +1,32 @@
-# Static ads, end to end — page design
+# Static ads, end to end — design record
 
 **Date:** 2026-12-01
 **Status:** built
-**Output:** the site's only page, at `/`
+**Output:** five pages. One walkthrough at `/`, plus four one-time setup pages under it.
 
-> **Revised 2026-12-01, after the reset.** The first version of this spec placed a
-> new page above twenty-four existing ones. The wiki has since been stripped back to a
-> single page, so sections 1 and 3 to 7 are rewritten. Section 2, the verified facts,
-> is unchanged and is still the source of every number on the page.
+> **Revised twice on 2026-12-01.** First version: a new page above twenty-four existing ones.
+> Second: the wiki cut back to that page alone. Third, this one: prerequisites pulled out of the
+> walkthrough into four setup pages of their own, and screenshot slots marked through both.
+> Section 2, the verified facts, has not changed and is still the source of every number.
 
 ---
 
 ## 1. What this is
 
-One page, and for now the whole site. It runs a single static test from nothing to live
-ads with the engine watching the spend, using Claude to plan and write it, Figma to build
-it, and Kommerce to fund and judge it.
+One walkthrough and its setup. The walkthrough runs a single static test from nothing to live ads
+with the engine watching the spend. The setup pages each cover one thing that must be true before
+it can run, done once per operator or once per brand.
 
 ### Decisions taken
 
 | Question | Decision |
 | --- | --- |
-| Deliverable | One page. It is the site. |
-| Placement | `index.mdx`, served at `/`, under the group "Creative Strategy with Kommerce" |
+| Deliverable | One walkthrough at `/`, four setup pages under it |
+| Setup shape | A nested sidebar group, "Prerequisites & setup", not separate top-level pages |
 | Site name | "Kommerce wiki" |
 | Toolchain | Claude with Kommerce and Figma. ChatGPT is not mentioned. |
 | Step 4 | Document the loop that exists today and name the gap. |
-| Figma board | Treated as a normal prerequisite; at least one brand has one. |
+| Screenshots | Slots marked in place, blocked on a demo brand. See `images/CAPTURE-LIST.md`. |
 
 ---
 
@@ -128,61 +128,66 @@ this plainly rather than documenting a capability that does not exist.
 
 ---
 
-## 3. The page
+---
+
+## 3. The pages
 
 ```
-Opening              two sittings, one place money moves
-Before you start     four prerequisites
-Step 1               Plan the test and write the brief
-Step 2               Build the statics on the board
-Step 3               Launch it paused
-Step 4               Watch it and move the money
-When the window closes
+/                          How to generate static ads with Figma, Claude and Kommerce
+  Prerequisites & setup
+    /setup/kommerce-mcp    1. Connect Claude to Kommerce
+    /setup/figma-mcp       2. Connect Claude to Figma
+    /setup/brand-setup     3. Set up the brand in Kommerce
+    /setup/figma-board     4. Generate the brand's Figma board
 ```
 
-1,217 words. No em-dashes. Three callouts.
+The walkthrough opens with a four-card prerequisites section, then the four steps, then
+concluding the test. The setup pages are numbered in the order they have to happen: both
+connections, then the brand, then the board, which needs all three.
 
-**Headings, not `<Steps>`.** The first version of this spec called for `<Steps>`. With the
-page standing alone, the right-hand "on this page" rail is the site's only navigation, and
-`<Steps>` titles do not appear in it. Four `##` headings do. The tables inside each step
-also breathe better outside a step wrapper.
+**Where the setup content came from.** Three of the four are recovered from pages deleted in the
+reset, at `4384206`: the Kommerce connection from `resources/mcp.mdx`, the brand setup from
+`client-success/onboarding.mdx` and `client-success/the-brand.mdx`. That content was already
+written and checked, so it was recovered rather than rewritten from memory. The board page is
+drawn from `figma-board-generation/SKILL.md`.
 
-**Plain words, not tool names.** The first version listed twenty-two MCP tool names to be
-checked against `tools_served`. `AGENTS.md` overrides that: the reader is a media buyer, the
-rule is "use the words the product shows on screen, not the names in the code", and an
-operator working through Claude never types `creative_generate`. So the page says what the
-operator asks for and what comes back. The tool names stay in section 2, where they are
-the record of what was verified.
+**The Figma page is the one new finding.** Figma publishes two MCP servers, and the desktop one
+cannot write to the canvas. Every step in this workflow writes to the canvas, so the remote
+server is the only one that works, and writing outside your own drafts needs a Full seat. That
+matches the board generator's own prerequisite, which asks for a team where the user holds a Full
+seat. Figma does not publish a Claude desktop click path, so the page links to the connector
+directory and Figma's remote-install guide instead of inventing one.
 
-Numbers are spelled out for the same reason: "two and a half times break-even cost per
-order", not `2.5 × C`.
+**Client names are excluded.** The board generator names two real client boards and a Figma file
+key as structural references. Neither appears on the page: `AGENTS.md` bars client names from
+public copy.
 
-**Self-contained.** The first version linked down to eleven slice pages for depth. Those
-pages are gone, so the page carries what the reader needs and links nowhere internally.
-`mint broken-links` passes because there is nothing left to break.
+**Plain words, not tool names.** `AGENTS.md` governs: the reader is a media buyer, and an operator
+working through Claude never types `creative_generate`. Numbers are spelled out — "two and a half
+times break-even cost per order", not `2.5 × C`. The tool names stay in section 2, which is the
+record of what was verified.
 
-### Three callouts, and why each one is there
+**Headings, not `<Steps>`.** The right-hand rail is the walkthrough's only in-page navigation, and
+`<Steps>` titles do not appear in it. `<Steps>` is still used inside setup pages for short
+sequences that need no anchors, such as the Meta partner-access flow.
 
-| Callout | Guards |
-| --- | --- |
-| **Generation is quoted before it spends** (Warning) | The only step where credits move |
-| **Ads are created paused** (Warning) | The only step where ad spend can start |
-| **The engine does not touch Meta yet** (Note) | A capability a reader would otherwise assume exists |
+### Callouts
 
-That is above the house average of about 1.2 a page and it is deliberate. Two guard money,
-one prevents a false belief about what the product does. No fourth.
+Three on the walkthrough: generation is quoted, ads are created paused, and the engine does not
+touch Meta yet. Two guard money; one prevents a false belief about what the product does. The
+setup pages carry their own, each on a point where money moves or an account is mis-parented.
 
 ---
 
-## 4. What the page does not do
+## 4. What the pages do not do
 
 - **No pricing.** Unchanged content boundary.
-- **No back-test numbers from `rules.ts`.** The 59% / 83% / $196-vs-$237 figures are real,
-  but they are product-performance claims on a public site, and the back-test is named
-  after a real account. Both are excluded by the content boundaries in `AGENTS.md`.
+- **No back-test numbers from `rules.ts`.** The 59% / 83% / $196-vs-$237 figures are real, but
+  they are product-performance claims on a public site, and the back-test is named after a real
+  account. Both are excluded by `AGENTS.md`.
+- **No client names or Figma file keys**, from any source.
+- **No invented Figma click path.** Figma's docs do not publish one for the Claude desktop app.
 - **No ChatGPT path.** The skills call Kommerce directly.
-- **No screenshots.** Still blocked on a demo brand with fabricated data, and the site is
-  public. The page ships as prose and gains frames later. It adds no empty `<Frame>`.
 
 ---
 
@@ -190,21 +195,18 @@ one prevents a false belief about what the product does. No fourth.
 
 `docs.json`:
 
-- `name` is now "Kommerce wiki".
-- `description` is now "Creative strategy with Kommerce — planning, building and testing
-  static ads."
-- `navigation` is one group, "Creative Strategy with Kommerce", holding one page, `index`.
-  No `tabs` key: a single tab renders as a one-item tab bar, which looks like a mistake.
-- The fifty-two redirects are replaced by five. Every old destination is gone, so they are
-  wildcards onto `/`: `/operator-wiki`, `/operator-wiki/:slug*`, `/brands-wiki`,
-  `/brands-wiki/:slug*` and `/quickstart`. Inbound links from the old site land on the one
-  page that exists instead of a 404.
+- `name` is "Kommerce wiki"; `description` is "Creative strategy with Kommerce — planning,
+  building and testing static ads."
+- `navigation` is one group, "Creative Strategy with Kommerce", holding `index` and a nested
+  group, "Prerequisites & setup", holding the four setup pages. No `tabs` key: a single tab
+  renders as a one-item tab bar, which looks like a mistake.
+- Five wildcard redirects onto `/`: `/operator-wiki`, `/operator-wiki/:slug*`, `/brands-wiki`,
+  `/brands-wiki/:slug*`, `/quickstart`. Inbound links from the old site land on something.
 
-Deleted: the twenty-four pages under `operator-wiki/`. They remain in git history at
-`4384206` and are recoverable in full.
+Deleted in the reset: the twenty-four pages under `operator-wiki/`, recoverable at `4384206`.
 
-PR #11, the Kommerce 101 course frame, is parked on its own branch and is now built against
-a site shape that no longer exists. It needs a decision: rebase onto this, or close it.
+PR #11, the Kommerce 101 course frame, is still parked on its own branch and is built against a
+site shape that no longer exists. Rebase or close.
 
 ---
 
@@ -213,22 +215,29 @@ a site shape that no longer exists. It needs a decision: rebase onto this, or cl
 | Check | Result |
 | --- | --- |
 | Every engine number matches `rules.ts` or `allocate.ts` | Pass |
-| Both skill names and behaviour match their `SKILL.md` frontmatter | Pass |
+| Skill names and behaviour match their `SKILL.md` frontmatter | Pass |
+| Figma server facts match Figma's own published docs | Pass, sourced per claim |
+| No client names or Figma file keys in any page | Pass |
 | `mint broken-links` | No broken links |
-| `/` serves | 200 |
+| All five pages serve | 200 |
 | All five redirects land on `/` | 307 then 200 |
 | `/AGENTS` and `docs/specs/` do not serve | 404 |
-| Em-dashes, callout count, sentence length | 0, 3, none over 35 words |
+| Walkthrough prose: em-dashes, callouts, sentence length | 0, 3, none over 35 words |
 
 ---
 
 ## 7. Known gaps, recorded not hidden
 
+- **Screenshots are marked, not shot.** Eight slots sit in the pages as `{/* SCREENSHOT: … */}`
+  comments, which render nothing. Each is listed in `images/CAPTURE-LIST.md` with what to shoot
+  and what to scrub. All eight are blocked on the same thing: **no demo brand with fabricated
+  data exists**, and the site is public, so no live client account may be captured.
 - **Auto mode.** When live writes ship, step 4 needs one paragraph changed and one callout
-  removed. Nothing else on the page depends on it.
-- **Both library skills are drafts.** `status: draft` in their frontmatter. The page
-  documents them because they are what the operator runs, but if they are revised, steps 1
-  and 2 need rechecking.
-- **No screenshots.** The demo-brand blocker is unchanged.
-- **The site is one page.** Anything the old twenty-four pages carried — onboarding, the
-  account audit, video and creators, the glossary — is now only in git history.
+  removed. Nothing else depends on it.
+- **All three library skills are drafts.** `status: draft` in their frontmatter. If they are
+  revised, the walkthrough's steps 1 and 2 and the board page need rechecking.
+- **The Claude-side Figma connector steps are unverified.** Figma's docs point at Claude's
+  connector directory without reproducing its steps, so the page links rather than instructs. If
+  that entry moves, the page needs a new link, not new instructions.
+- **Everything the old twenty-four pages carried** — the account audit, delivery process, video
+  and creators, scaling, the glossary, templates — is now only in git history.

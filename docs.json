@@ -21,7 +21,16 @@
       {
         "group": "Creative Strategy with Kommerce",
         "pages": [
-          "index"
+          "index",
+          {
+            "group": "Prerequisites & setup",
+            "pages": [
+              "setup/kommerce-mcp",
+              "setup/figma-mcp",
+              "setup/brand-setup",
+              "setup/figma-board"
+            ]
+          }
         ]
       }
     ]

@@ -1,142 +1,55 @@
 # Screenshot capture list
 
-Not published — this file is in `.mintignore`.
+Not published. `.mintignore` excludes this file.
 
-## Before you capture anything
+## The rule that gates every shot
 
-Both wikis are **public with no authentication**. Anything visible in a screenshot is
-on the open internet, and brands can read the operator wiki.
+**The site is public and has no authentication.** Capture from a demo brand with fabricated
+data, never a live client account. Brands can read this site, so one real portfolio screenshot
+leaks a client's figures to another client and to the open internet.
 
-**Capture from a demo brand with fabricated data. Never from a live client account.**
+Before any file is committed, check the frame for:
 
-There is no seed fixture in the product repo yet, so this means creating a throwaway
-brand by hand: invented brand name, invented products, invented spend. Blurring a real
-account afterwards is not an acceptable substitute — it gets forgotten exactly once.
+- [ ] Client or brand names
+- [ ] Spend, revenue, ROAS, CPA or order figures
+- [ ] Meta ad account ids (`act_…`), Business Manager ids, pixel ids
+- [ ] Member names and email addresses
+- [ ] Browser chrome, tab titles, bookmarks, OS notifications
+- [ ] Figma file names and team names in the breadcrumb
 
-Check every frame for:
+Work in progress goes in `images/_wip/` or carries `.wip.png`. Both are mintignored, so an
+unreviewed frame cannot reach a public deploy.
 
-- Brand or company names belonging to real clients
-- Spend, revenue, ROAS, CPA — any figure
-- Meta ad account IDs, Business Manager IDs, pixel IDs
-- Email addresses, member names, avatars
-- Browser chrome: tabs, bookmarks, autofill dropdowns, notification banners
+## Blocker
+
+**No demo brand with fabricated data exists yet.** Every shot below needs one. Until it is
+seeded, the pages ship as prose and the slots stay as MDX comments, which render nothing.
+
+## Outstanding
+
+| Slot | Page | Shot | Watch for |
+| --- | --- | --- | --- |
+| `kommerce-connector-approval` | `setup/kommerce-mcp` | The Kommerce consent screen in Claude, showing the four scopes | The signed-in operator's email |
+| `figma-connector-signin` | `setup/figma-mcp` | The Figma sign-in prompt raised by Claude | Figma account name, team list |
+| `brands-add-a-brand` | `setup/brand-setup` | The **Add a brand** form, filled with demo values | Other brands visible behind the modal |
+| `figma-board-pages` | `setup/figma-board` | The finished page list in the Figma sidebar | File name and team in the breadcrumb |
+| `step1-strategy-check` | `index` | The two-round strategy question in Claude | Brand name, real persona labels |
+| `step2-ad-statics-page` | `index` | Finished statics on the Ad Statics page | Real product shots, brand marks |
+| `step3-publish-plan` | `index` | The publish plan before it is applied | `act_` id, campaign names, budgets |
+| `step4-shadow-proposals` | `index` | The engine's logged proposals in shadow mode | Spend and CPA figures |
 
 ## Where files go
 
-Organised by **subject**, not by wiki, because most of this UI is identical for
-operator and brand users and the same file serves both pages.
+`images/<subject>/` — `onboarding`, `creative`, `media-buying`, `meta-audit`. Organised by
+subject rather than by page, because one file often serves more than one place.
 
-```
-images/onboarding/     Meta connection flow
-images/creative/       Both studios
-images/media-buying/   Campaign wizard
-images/meta-audit/     Audit scorecard
-```
+Root-relative paths only: `/images/creative/foo.png`. Relative paths are unsupported.
 
-If a surface is genuinely operator-only (the portfolio view, the brands list), put it in
-`images/operator-only/` — and think hard about whether it should exist at all, given
-those screens are the ones that carry client figures.
+Always wrap in `<Frame>` with a `caption` saying what to notice, and always write real `alt`
+text. Replace the `{/* SCREENSHOT: … */}` comment in the page with the `<Frame>` when the file
+lands.
 
-## The list
+## Do not screenshot
 
-Nine shots, in priority order. Each already has a commented-out `<Frame>` block in the
-page(s) that use it — drop the PNG at the path, delete the comment markers, done.
-
-### 1. Meta connection — highest value
-
-The documented number-one stall point, and it spans two products. Prose is weakest
-exactly where someone is hunting for a button in *Meta's* interface.
-
-| File | Shot | Used by |
-| --- | --- | --- |
-| `onboarding/connect-meta-agency-id.png` | The Kommerce panel showing the agency ID with its copy button | brands · connect-meta |
-| `onboarding/connect-meta-partner-access.png` | Meta Business Manager's partner-access screen, mid-flow | brands · connect-meta, operator · meta-access |
-| `onboarding/connect-meta-success.png` | The "Connected — your ad account is linked" state | brands · connect-meta |
-
-For the Meta-side shot, use a throwaway Business Manager. Redact the real agency ID
-even from a demo capture — it is the one value a stranger could act on.
-
-### 2. Creative — image studio
-
-| File | Shot | Used by |
-| --- | --- | --- |
-| `creative/image-brief-step.png` | Brief step with product, persona, and awareness visible | both · image-generation |
-| `creative/image-blueprints-grid.png` | The Select Visual Blueprints grid | both · image-generation |
-
-The blueprints grid is the most inherently visual thing in the whole wiki — a
-paragraph genuinely cannot convey it.
-
-### 3. Creative — video studio
-
-| File | Shot | Used by |
-| --- | --- | --- |
-| `creative/video-step-rail.png` | The five-step rail: Brief · Look · Script · Storyboard · Post-production | both · video-generation |
-
-One shot of the step chrome explains the entire flow.
-
-### 4. Media buying
-
-| File | Shot | Used by |
-| --- | --- | --- |
-| `media-buying/campaign-step-rail.png` | The campaign wizard's step rail | both · media-buying |
-| `media-buying/campaign-paused-confirmation.png` | The confirmation showing the campaign arrived **paused** | both · media-buying |
-
-The paused state is the reassurance that publishing is not spending. Worth showing
-rather than only asserting.
-
-### 5. Meta audit
-
-| File | Shot | Used by |
-| --- | --- | --- |
-| `meta-audit/dimension-scorecard.png` | The four dimensions with their grades and receipts | operator · meta-audit |
-
-Four dimensions — Signal, Structure, Waste, Creative — graded **Green**, **Yellow**,
-**Red**, or **Blind**, each with a one-line numeric receipt.
-
-Use a demo brand with a deliberately mixed result — an all-green scorecard teaches
-nothing about how to read it. A frame that includes a **Blind** grade is more useful
-than one without, since Blind is the state people misread as an error.
-
-The receipts contain spend figures, so this is the one shot on the list where demo data
-is not optional.
-
-## Do not capture
-
-Reporting dashboards, the brands list, the portfolio view, or anything else whose
-content is mostly numbers. Two reasons: they carry client figures, and they go stale
-faster than anything else in the product. A stale screenshot is worse than no
-screenshot, because it looks authoritative.
-
-## Conventions
-
-- **Root-relative paths only.** `/images/creative/foo.png`. Relative paths like
-  `./foo.png` are not supported by Mintlify.
-- **Always wrap in `<Frame>`** with a `caption`. The caption should say what to notice,
-  not restate the filename.
-- **Always write real `alt` text.** Describe what is on screen for someone who cannot
-  see it — this is the accessibility surface, not a keyword slot.
-- **20 MB hard ceiling** per file. Nothing here should come close; if a PNG is over
-  ~500 KB, export it again at a sane width.
-- **Capture at a consistent viewport.** Pick one width and stay with it, or the wiki
-  looks assembled from different products.
-- **Click-to-zoom is on by default.** Add `noZoom` only if a shot is already legible at
-  full width.
-
-## Light and dark
-
-The site follows the reader's theme, so a light-mode capture looks wrong in dark mode.
-Two options:
-
-1. **Capture pairs** — `foo-light.png` and `foo-dark.png`, then:
-
-   ```mdx
-   <Frame caption="…">
-     <img className="block dark:hidden" src="/images/creative/foo-light.png" alt="…" />
-     <img className="hidden dark:block" src="/images/creative/foo-dark.png" alt="…" />
-   </Frame>
-   ```
-
-2. **Drop the toggle** — set `appearance.strict` in `docs.json` and commit to one theme.
-
-Pairs double both capture and maintenance cost. Only worth it if the product itself
-has both themes; otherwise pick option 2 and match the product.
+Reporting dashboards, the brands list, or anything mostly numeric. They carry client data and
+go stale fastest. A stale screenshot is worse than none, because it still looks authoritative.
