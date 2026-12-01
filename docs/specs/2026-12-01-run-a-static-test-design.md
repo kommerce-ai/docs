@@ -159,12 +159,12 @@ matches the board generator's own prerequisite, which asks for a team where the 
 seat. Figma does not publish a Claude desktop click path, so the page links to the connector
 directory and Figma's remote-install guide instead of inventing one.
 
-**"Skill" means two different things, and the page says so.** Five **Kommerce Skills** run
-inside the product through the connection and need no installation: `meta-ad-copywriter`,
-`long-form-static-creator`, `ad-image-director`, `meta-account-audit` and `daily-pulse`,
-confirmed live via `skill_list`. The three procedures this workflow runs are **library skills**,
-markdown files loaded into Claude. Conflating them sends a reader looking for a brief builder
-inside the product, where there isn't one. The install page leads with the distinction.
+**The install page covers three skills and nothing else**, by the owner's decision:
+`figma-board-generation`, `creative-brief-builder`, `figma-static-generation`, in that order,
+which is also the order they are used in. An earlier draft opened by contrasting them with the
+five Skills that run inside the product through the connection. That contrast was cut. It is
+noted here only so the next person does not re-add it as a missing piece — the product's own
+Skills exist, and they are deliberately out of scope for this page.
 
 **The library repository is private; this site is public.** So the page names the library and
 says access comes with an operator account, without publishing a clone URL. That is a judgment

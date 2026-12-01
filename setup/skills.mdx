@@ -1,66 +1,42 @@
 ---
 title: "Install the skills"
 sidebarTitle: "3. Install the skills"
-description: "Two different things are called skills here. One kind is already there; the other you load into Claude."
+description: "The three procedures this workflow runs, and how to load them into Claude."
 public: true
 ---
 
-The word covers two separate things, and confusing them wastes an afternoon.
-
-| | Kommerce Skills | Library skills |
-| --- | --- | --- |
-| Where they run | Inside Kommerce, through the connection | In Claude, as a procedure it follows |
-| Who wrote them | Shipped with the product | Written by the team, kept in the Kommerce library |
-| To use one | Ask. Nothing to install | Load it into Claude first |
-
-This workflow runs **library skills**. The Kommerce Skills are listed below because they are easy to mistake for the ones you need.
-
-## Already there: Kommerce Skills
-
-Five run inside the product. The connection from [step 1](/setup/kommerce-mcp) is all they need.
-
-| Skill | What it does |
-| --- | --- |
-| **meta-ad-copywriter** | Primary text and headline for creatives about to be published |
-| **long-form-static-creator** | A long-form direct-response static, 600 to 2,000 words |
-| **ad-image-director** | Creative direction for one static, written for an image model to execute |
-| **meta-account-audit** | Read-only diagnostic of an ad account, scored and ranked |
-| **daily-pulse** | The recurring account report, from Meta, Slack and ClickUp |
-
-None of them builds a test or touches Figma. That is what the library skills are for.
-
-## To install: library skills
-
-Three procedures drive this workflow. They are markdown files that Claude reads and follows, kept in the Kommerce library repository.
+Three procedures drive everything here. They are markdown files that Claude reads and follows, kept in the Kommerce library.
 
 | Skill | What it does | Used in |
 | --- | --- | --- |
+| **figma-board-generation** | Builds a brand's creative board from the agency's reference boards. Once, at onboarding | [Setup 5](/setup/figma-board) |
 | **creative-brief-builder** | Plans the test and writes a brief per version. Four modes; this workflow uses statics | Step 1 |
-| **figma-static-generation** | Appends one new test's statics to a brand's existing board. Calls the brief builder itself | Step 2 |
-| **figma-board-generation** | Builds a brand's board. Once, at onboarding | [Setup 5](/setup/figma-board) |
+| **figma-static-generation** | Appends one new test's statics to the brand's existing board. Calls the brief builder itself | Step 2 |
+
+Install all three. The board generator runs once per brand and the other two run on every test, but the static generator calls the brief builder directly, so a missing brief builder stops a run that never mentioned it.
 
 <Note>
-  The library is a private repository. Access comes with your operator account; if you cannot open it, ask your operator lead rather than working from a copy someone sent you. A stale copy is worse than none, because it still runs.
+  The library is a private repository. Access comes with your operator account. If you cannot open it, ask your operator lead rather than working from a copy someone sent you — a stale copy is worse than none, because it still runs.
 </Note>
 
-### Installing one
+## Installing one
 
-Copy the skill's **whole folder** into the directory Claude loads skills from, then restart Claude and confirm it appears.
+Copy the skill's **whole folder** into the directory Claude loads skills from, then restart Claude.
 
 <Warning>
-  **Copy the folder, not just `SKILL.md`.** Each skill keeps `references/` and `scripts/` alongside it, and it reads them on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Copy the file on its own and the skill loads, then fails partway through with nothing to read.
+  **Copy the folder, not just `SKILL.md`.** Each skill keeps `references/` and `scripts/` alongside it and reads them on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Copy the file on its own and the skill loads, then fails partway through with nothing to read.
 </Warning>
 
-You can also point Claude at the library repository and name the skill you want, which saves installing anything but needs the repository reachable every time.
+You can also point Claude at the library repository and name the skill you want. That saves installing anything, but the repository has to be reachable every time.
 
-### Check it worked
+## Check it worked
 
-Ask Claude which skills it has loaded. The three above should be there by name. If one is missing, it is almost always the folder, not the file.
+Ask Claude which skills it has loaded. All three should come back by name. If one is missing, it is almost always the folder, not the file.
+
+{/* SCREENSHOT: skills-loaded — Claude listing the three skills by name. See images/CAPTURE-LIST.md */}
 
 ## A caveat worth knowing
 
-All three library skills are currently marked **draft** in their own frontmatter. The library's scale runs draft, ready, live, and draft means captured but still changing.
+All three are currently marked **draft** in their own frontmatter. The library's scale runs draft, ready, live, and draft means captured but still changing.
 
 They are what the team runs today, which is why they are documented here. But if a step on the walkthrough does not match what the skill actually does, trust the skill and say so — the page is the thing that is out of date.
-
-{/* SCREENSHOT: skills-loaded — Claude listing the three library skills, no repo paths visible. See images/CAPTURE-LIST.md */}
