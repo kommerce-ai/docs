@@ -20,12 +20,28 @@ Before any file is committed, check the frame for:
 Work in progress goes in `images/_wip/` or carries `.wip.png`. Both are mintignored, so an
 unreviewed frame cannot reach a public deploy.
 
-## Blocker
+## The source that works
 
-**No demo brand with fabricated data exists yet.** Every shot below needs one. Until it is
-seeded, the pages ship as prose and the slots stay as MDX comments, which render nothing.
+**Kommerce running the workflow on its own brand.** No client account, no fabricated data
+needed. That is where the placed shots below came from, and it is the source to use for the
+rest.
+
+Captures from a client account are excluded outright. Five were offered on 2026-12-01 and all
+five were rejected: two product dashboards carrying blended ROAS, profit per order and a brand
+name, and two account views carrying 271 ads, $11,936 of spend and per-persona CPA and ROAS.
+The fifth was a brief on Kommerce's own brand that cited a named client with revenue figures in
+its evidence.
 
 ## Outstanding
+
+### Placed
+
+| File | Page | Shot |
+| --- | --- | --- |
+| `creative/brief-builder-start.png` | `index`, step 1 | The skill invoked by name, and the plan it states before touching the account |
+| `creative/brief-builder-strategy-check.png` | `index`, step 1 | Round two of the strategy check, three complete packages |
+
+### Outstanding
 
 | Slot | Page | Shot | Watch for |
 | --- | --- | --- | --- |
@@ -34,7 +50,6 @@ seeded, the pages ship as prose and the slots stay as MDX comments, which render
 | `skills-loaded` | `setup/skills` | Claude listing the three skills by name | Local file paths, repository names, other projects' skills |
 | `brands-add-a-brand` | `setup/brand-setup` | The **Add a brand** form, filled with demo values | Other brands visible behind the modal |
 | `figma-board-pages` | `setup/figma-board` | The finished page list in the Figma sidebar | File name and team in the breadcrumb |
-| `step1-strategy-check` | `index` | The two-round strategy question in Claude | Brand name, real persona labels |
 | `step2-ad-statics-page` | `index` | Finished statics on the Ad Statics page | Real product shots, brand marks |
 | `step3-publish-plan` | `index` | The publish plan before it is applied | `act_` id, campaign names, budgets |
 | `step4-shadow-proposals` | `index` | The engine's logged proposals in shadow mode | Spend and CPA figures |

@@ -35,13 +35,20 @@ One thing that is not setup and is worth checking each time: there has to be eno
 
 ## Step 1. Plan the test and write the brief
 
-Ask Claude to plan a statics test for the brand. [`creative-brief-builder`](/setup/skills) reads the account before it thinks. The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
+Ask Claude to plan a statics test for the brand. [`creative-brief-builder`](/setup/skills) reads the account before it thinks.
+
+<Frame caption="The skill is invoked by name, and it states its plan before it touches the account.">
+  <img src="/images/creative/brief-builder-start.png" alt="A Claude conversation. The operator asks for a new creative brief with ten ads to test this week, invoking the creative-brief-builder skill. Below, the skill lists six steps it will work through: load brand and skill references, gather evidence from learnings, patterns and tests, build the label sheet and design tests, confirm strategy, write creatives and copy briefs, then run the checker and deliver the document." />
+</Frame>
+ The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
 
 Every label it uses comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one. Every line in the hypothesis and the evidence carries a tag saying where it came from, and a line with no tag does not make it in.
 
 Then it stops and confirms the strategy with you, in two rounds.
 
-{/* SCREENSHOT: step1-strategy-check — the two-round strategy question in Claude, demo brand. See images/CAPTURE-LIST.md */}
+<Frame caption="Round two of the strategy check. Each option is a complete package — question, persona, volume and budget — so one answer settles the plan.">
+  <img src="/images/creative/brief-builder-strategy-check.png" alt="A multiple-choice prompt in Claude headed 'Statics it is. Which plan should the 10 ads follow?'. Three packages are offered with the first marked recommended: two tests at four hundred dollars, one test at two hundred dollars, and a two-test variant aimed at a different persona. Each line names the test question, the persona, the number of ad sets by statics, and the budget over six days." />
+</Frame>
 
 | Round | What you choose |
 | --- | --- |
