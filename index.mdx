@@ -1,11 +1,11 @@
 ---
-title: "How to generate static ads with Figma, Claude and Kommerce"
+title: "One static test, from brief to verdict"
 sidebarTitle: "Static ads"
-description: "One test from a blank page to live ads, with the engine watching the spend."
+description: "What happens at each of the four steps, where you have to approve something, and how the engine decides what won."
 public: true
 ---
 
-Static ads are the cheapest way to find out whether a new angle sells. This page runs one test end to end: Claude plans it and writes it, Figma builds it, Kommerce funds it and judges it.
+A test answers one question with money behind it. This page follows a single static test from the blank page to a recorded verdict: Claude plans it and writes it, Figma builds it, and Kommerce funds it and judges it.
 
 It takes two sittings. The first ends with finished statics on the board. The second ends with ads live and the engine watching the money.
 
@@ -40,13 +40,19 @@ Ask Claude to plan a statics test for the brand. [`creative-brief-builder`](/set
 <Frame caption="The skill is invoked by name, and it states its plan before it touches the account.">
   <img src="/images/creative/brief-builder-start.png" alt="A Claude conversation. The operator asks for a new creative brief with ten ads to test this week, invoking the creative-brief-builder skill. Below, the skill lists six steps it will work through: load brand and skill references, gather evidence from learnings, patterns and tests, build the label sheet and design tests, confirm strategy, write creatives and copy briefs, then run the checker and deliver the document." />
 </Frame>
- The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
+What it reads, in that order:
 
-Every label it uses comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one. Every line in the hypothesis and the evidence carries a tag saying where it came from, and a line with no tag does not make it in.
+- **The brand guide, personas and economics.** Voice, guardrails, and the bar an order has to beat.
+- **Learnings, patterns and past tests.** What the account has already established, so you do not pay to re-run a question it has answered.
+- **Competitor ads**, but only when the angle, the offer or the format is new to the account.
+
+Every label comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one.
+
+Every line in the hypothesis and the evidence carries a tag saying where it came from. A line with no tag does not make it in.
 
 Then it stops and confirms the strategy with you, in two rounds.
 
-<Frame caption="Round two of the strategy check. Each option is a complete package — question, persona, volume and budget — so one answer settles the plan.">
+<Frame caption="Round two of the strategy check. Each option is a complete package: question, persona, volume and budget, so one answer settles the plan.">
   <img src="/images/creative/brief-builder-strategy-check.png" alt="A multiple-choice prompt in Claude headed 'Statics it is. Which plan should the 10 ads follow?'. Three packages are offered with the first marked recommended: two tests at four hundred dollars, one test at two hundred dollars, and a two-test variant aimed at a different persona. Each line names the test question, the persona, the number of ad sets by statics, and the budget over six days." />
 </Frame>
 
@@ -57,7 +63,12 @@ Then it stops and confirms the strategy with you, in two rounds.
 
 It asks once. It does not interview you.
 
-What comes back is a test, not just a brief: the question it settles, the one thing being varied, what is held constant, the versions, the bar to beat, and a brief per version carrying its on-image copy and its Meta ad text.
+What comes back is a test, not just a brief:
+
+- The question it settles
+- The one thing being varied, and what is held constant
+- The versions, and the bar each one has to beat
+- A brief per version, carrying its on-image copy and its Meta ad text
 
 <Frame caption="The creative table from a finished brief. Every row carries the lever it pulls, the legend whose structure it models, the evidence behind it, and character counts on the copy.">
   <img src="/images/creative/brief-creative-table.png" alt="The creative briefs section of a finished brief document. A shared direction line sets the look for every image in the test: flat light product panels on one canvas colour, pairs sharing a layout and differing only in the lead. Below it, a table with columns for the ad id, format, ad headline and call to action, the image visual, the image copy, the lever and reference, and the ad copy. The first row is filled in: a big-type headline, a described product panel, a bolded on-image headline, a lever tagged as logic with the copywriting legend and model it follows, and ad copy with its character count." />
@@ -73,13 +84,18 @@ Run [`figma-static-generation`](/setup/skills) for this, not the brief builder. 
   <img src="/images/creative/static-generator-start.png" alt="A Claude conversation. The operator asks for statics to be generated for their briefs in their Figma board, invoking the figma-static-generation skill. Claude replies that the board already holds a first test, so it will renumber its own tests and check each new headline against the existing ads, flagging repeats rather than swapping them silently. It confirms Figma access is fine and says it will keep the tests in Figma only unless told otherwise, saving nothing in Kommerce. It ends by saying it is stopped until it is given the board link, after which it will read the board's pages, components and assets and show the headline check before anything goes on the board." />
 </Frame>
 
-It reads the board's earlier tests and the brand's own briefs for reference, then makes the backplates, reusing what the board already has, generating new ones, or editing real product photography. It checks its own work as it goes: it crops in on the product and the label, comments on whichever region is at fault, and edits until the plate passes. Finished statics go on the Ad Statics page in all three shapes, four-by-five, square and nine-by-sixteen, built from the board's own components.
+Then it builds, checking itself as it goes:
+
+- **Reads** the board's earlier tests and the brand's own briefs, for reference.
+- **Makes the backplates**, reusing what the board already has, generating new ones, or editing real product photography.
+- **Checks each plate.** It crops in on the product and the label, comments on whichever region is at fault, and edits until the plate passes.
+- **Builds the finished statics** on the Ad Statics page, in all three shapes: four-by-five, square and nine-by-sixteen, from the board's own components.
 
 <Warning>
   **Generation is quoted before it spends.** You see the image count and the dollar figure, and nothing moves until you confirm. Every edit and every reroll is its own quote. The wallet is a hard ceiling: a run that would take you past it is refused outright, never half-finished.
 </Warning>
 
-<Frame caption="Two finished tests on the Ad Statics page. Each carries its own record — why, hypothesis, tagged evidence, plan, the bar and the money — above the versions it is testing.">
+<Frame caption="Two finished tests on the Ad Statics page. Each carries its own record above the versions it is testing: why, hypothesis, tagged evidence, plan, the bar and the money.">
   <img src="/images/creative/statics-on-the-board.png" alt="A Figma board page showing two completed test sections side by side. Each opens with a dark header giving the test number, its title and a one-line summary of ad sets, statics and daily budget. Below sit labelled cards for why the test is being run now, the hypothesis, tagged evidence, the plan covering persona, awareness and angle, the success criteria, the money and engine settings, and pre-launch blockers. Under those, two lettered version rows each hold three finished static ads with the hypothesis and Meta ad text written beneath every one." />
 </Frame>
 
@@ -126,7 +142,12 @@ Every forty-eight hours the engine judges each ad set and proposes what to chang
 | **No running ad set drops below** | Half of an even share |
 | **Raises stop at** | The daily ceiling you set |
 
-Where each ad set holds its own budget, money moves toward whichever version is most likely to be the best one and the total stays where it is. Where the campaign holds the budget, the engine only pauses and flags a version that is being starved, because Meta owns the money in that setup.
+What it does depends on where the budget sits:
+
+| Budget held | What the engine does |
+| --- | --- |
+| **On each ad set** | Moves money toward whichever version is most likely to be the best one. The total stays where it is |
+| **On the campaign** | Only pauses, and flags a version being starved. Meta owns the money in that setup |
 
 Three account-level brakes stop new launches outright, whatever the test is doing:
 
