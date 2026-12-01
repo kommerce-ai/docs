@@ -1,28 +1,30 @@
-# Run a static test end to end — page design
+# Static ads, end to end — page design
 
 **Date:** 2026-12-01
-**Status:** approved design, not yet written
-**Output:** one new page at `/operator-wiki/run-a-static-test`
+**Status:** built
+**Output:** the site's only page, at `/`
+
+> **Revised 2026-12-01, after the reset.** The first version of this spec placed a
+> new page above twenty-four existing ones. The wiki has since been stripped back to a
+> single page, so sections 1 and 3 to 7 are rewritten. Section 2, the verified facts,
+> is unchanged and is still the source of every number on the page.
 
 ---
 
 ## 1. What this is
 
-A single page that walks one static test from nothing to a running test with the engine
-watching it. It is the spine the Reference tab does not currently have: eleven pages cover
-slices of this pipeline (six under Creative Testing, five under Performance) and none of them
-runs the whole thing, or mentions Figma, or describes how budget moves between ad sets while a
-test is live.
-
-The reader is an operator with Claude, the Kommerce MCP and Figma connected.
+One page, and for now the whole site. It runs a single static test from nothing to live
+ads with the engine watching the spend, using Claude to plan and write it, Figma to build
+it, and Kommerce to fund and judge it.
 
 ### Decisions taken
 
 | Question | Decision |
 | --- | --- |
-| Deliverable | One how-to page. Nothing else touched. |
-| Placement | New page above the existing slices, not inside either group. |
-| Toolchain | Claude with Kommerce MCP and Figma. ChatGPT is not mentioned. |
+| Deliverable | One page. It is the site. |
+| Placement | `index.mdx`, served at `/`, under the group "Creative Strategy with Kommerce" |
+| Site name | "Kommerce wiki" |
+| Toolchain | Claude with Kommerce and Figma. ChatGPT is not mentioned. |
 | Step 4 | Document the loop that exists today and name the gap. |
 | Figma board | Treated as a normal prerequisite; at least one brand has one. |
 
@@ -124,130 +126,99 @@ this plainly rather than documenting a capability that does not exist.
 
 ---
 
-## 3. The page
+---
 
-### Structure
+## 3. The page
 
 ```
 Opening              two sittings, one place money moves
-<Steps>
-  1 Plan the test and write the brief
-  2 Make the statics on the board
-  3 Into Kommerce, published paused
-  4 Watch it and move the money
-</Steps>
-Table: the engine's cycle caps
-Table: the account brakes
-Closing              conclude the test, record the learning
+Before you start     four prerequisites
+Step 1               Plan the test and write the brief
+Step 2               Build the statics on the board
+Step 3               Launch it paused
+Step 4               Watch it and move the money
+When the window closes
 ```
 
-Target 1,000 words. One idea a sentence, em-dashes kept near one per 500 words.
+1,217 words. No em-dashes. Three callouts.
 
-Three callouts: the quote gate, the paused default, the auto-mode gap. That is above the site
-average of about 1.2 a page and it is deliberate — each one guards a point where real money
-moves or a reader would otherwise believe a capability exists. No fourth callout.
+**Headings, not `<Steps>`.** The first version of this spec called for `<Steps>`. With the
+page standing alone, the right-hand "on this page" rail is the site's only navigation, and
+`<Steps>` titles do not appear in it. Four `##` headings do. The tables inside each step
+also breathe better outside a step wrapper.
 
-### Step 1 — Plan the test and write the brief
+**Plain words, not tool names.** The first version listed twenty-two MCP tool names to be
+checked against `tools_served`. `AGENTS.md` overrides that: the reader is a media buyer, the
+rule is "use the words the product shows on screen, not the names in the code", and an
+operator working through Claude never types `creative_generate`. So the page says what the
+operator asks for and what comes back. The tool names stay in section 2, where they are
+the record of what was verified.
 
-Run `creative-brief-builder` in statics mode. What it reads before it thinks: the brand guide,
-personas and economics, then learnings, patterns, past tests and competitor research. Labels
-come from the brand's own Kommerce values, never invented.
+Numbers are spelled out for the same reason: "two and a half times break-even cost per
+order", not `2.5 × C`.
 
-It confirms the strategy once — persona, awareness, angle, the one variable, volume — then
-writes the test plan with a brief per version.
+**Self-contained.** The first version linked down to eleven slice pages for depth. Those
+pages are gone, so the page carries what the reader needs and links nowhere internally.
+`mint broken-links` passes because there is nothing left to break.
 
-Links down to `/operator-wiki/creative-testing/briefs` and `.../strategy`.
+### Three callouts, and why each one is there
 
-### Step 2 — Make the statics on the board
+| Callout | Guards |
+| --- | --- |
+| **Generation is quoted before it spends** (Warning) | The only step where credits move |
+| **Ads are created paused** (Warning) | The only step where ad spend can start |
+| **The engine does not touch Meta yet** (Note) | A capability a reader would otherwise assume exists |
 
-Run `figma-static-generation`. Say plainly that it calls step 1 itself, so the operator runs one
-thing, not two. It needs the brand's existing board; `figma-board-generation` builds one, once,
-at onboarding.
-
-It makes backplates with Kommerce's generate tools, QAs each plate with `creative_review` crops,
-comments on the region at fault and edits, then builds the 4:5, 1:1 and 9:16 statics on the Ad
-Statics page using the board's own components.
-
-**Callout:** generation is quoted first. The image count and the dollars appear before credits
-move, and every reroll is its own quote.
-
-Note the default: Figma only. Nothing reaches Kommerce or Meta from this step unless asked.
-
-Links down to `/operator-wiki/creative-testing/images`.
-
-### Step 3 — Into Kommerce, published paused
-
-`creative_import` the approved statics, `test_create` for the draft, `brief_write` per version,
-then `ad_publish` against the test id.
-
-**Callout:** ads go in paused. Publishing plans first and applies with `plan_hash`, and anything
-that can raise spend needs three things at once — the brand allowing MCP writes, a person's
-approval through the link, and room under the daily cap.
-
-Links down to `/operator-wiki/performance/publishing` and `.../creative-testing/tests`.
-
-### Step 4 — Watch it and move the money
-
-Set the engine with `test_update`: `engine.mode: "shadow"` and a `max_daily_spend`.
-
-Each 48-hour cycle it judges every ad set and proposes what to change. Carry the two tables here
-— the cycle caps and the account brakes — and explain the ABO/CBO difference in two sentences.
-
-Then the operator applies it with `meta_update`, which plans first and needs approval through
-the link.
-
-**Callout:** auto mode is not available yet. Quote the engine's own sentence. The engine logs
-what it would change and changes nothing.
-
-Links down to `/operator-wiki/performance/monitoring`, `.../decisions` and `.../scaling`.
-
-### Closing
-
-`test_conclude` for the verdict, `learning_create` to record what was settled, so the next
-brief reads it as evidence.
+That is above the house average of about 1.2 a page and it is deliberate. Two guard money,
+one prevents a false belief about what the product does. No fourth.
 
 ---
 
-## 4. What the page will not do
+## 4. What the page does not do
 
 - **No pricing.** Unchanged content boundary.
-- **No back-test numbers from `rules.ts`.** The 59% / 83% / $196-vs-$237 figures are real, but
-  they are product-performance claims on a public site, and the back-test is named after a real
-  account. Both are excluded by the content boundaries in `AGENTS.md`.
-- **No re-explaining the slices.** Awareness levels, OLSEN levers, Meta safe zones, the brief
-  shape and the 1-2-3 read stay where they are and get linked.
-- **No ChatGPT path.** The skills call MCP tools directly.
-- **No screenshots in this pass.** Still blocked on a demo brand with fabricated data, and the
-  site is public. The page ships as prose and gains frames later.
+- **No back-test numbers from `rules.ts`.** The 59% / 83% / $196-vs-$237 figures are real,
+  but they are product-performance claims on a public site, and the back-test is named
+  after a real account. Both are excluded by the content boundaries in `AGENTS.md`.
+- **No ChatGPT path.** The skills call Kommerce directly.
+- **No screenshots.** Still blocked on a demo brand with fabricated data, and the site is
+  public. The page ships as prose and gains frames later. It adds no empty `<Frame>`.
 
 ---
 
 ## 5. Navigation and config
 
-`docs.json` gains one group at the head of the Reference tab, above `01 · Client Success`:
+`docs.json`:
 
-```json
-{ "group": "The full run", "pages": ["operator-wiki/run-a-static-test"] }
-```
+- `name` is now "Kommerce wiki".
+- `description` is now "Creative strategy with Kommerce — planning, building and testing
+  static ads."
+- `navigation` is one group, "Creative Strategy with Kommerce", holding one page, `index`.
+  No `tabs` key: a single tab renders as a one-item tab bar, which looks like a mistake.
+- The fifty-two redirects are replaced by five. Every old destination is gone, so they are
+  wildcards onto `/`: `/operator-wiki`, `/operator-wiki/:slug*`, `/brands-wiki`,
+  `/brands-wiki/:slug*` and `/quickstart`. Inbound links from the old site land on the one
+  page that exists instead of a 404.
 
-No redirects needed: the URL is new and nothing moves.
+Deleted: the twenty-four pages under `operator-wiki/`. They remain in git history at
+`4384206` and are recoverable in full.
 
-PR #11 (the Kommerce 101 course frame) stays parked on its own branch. This work branches from
-`main` and does not stack on it.
+PR #11, the Kommerce 101 course frame, is parked on its own branch and is now built against
+a site shape that no longer exists. It needs a decision: rebase onto this, or close it.
 
 ---
 
-## 6. How it gets checked
+## 6. How it was checked
 
-1. Every tool name in the page appears in `server_get` → `tools_served`.
-2. Every engine number matches `testEngine/rules.ts` or `testEngine/allocate.ts`.
-3. Both skill names and their stated behaviour match the `SKILL.md` frontmatter in
-   `kommerce-library`.
-4. `mint broken-links` clean.
-5. The page and all 24 existing pages return 200 locally.
-6. `docs/specs/` does not serve — same check that caught `AGENTS.md` deploying at `/AGENTS`.
-7. Prose measured against the house standard: callouts a page, em-dashes per word, sentences
-   over 35 words.
+| Check | Result |
+| --- | --- |
+| Every engine number matches `rules.ts` or `allocate.ts` | Pass |
+| Both skill names and behaviour match their `SKILL.md` frontmatter | Pass |
+| `mint broken-links` | No broken links |
+| `/` serves | 200 |
+| All five redirects land on `/` | 307 then 200 |
+| `/AGENTS` and `docs/specs/` do not serve | 404 |
+| Em-dashes, callout count, sentence length | 0, 3, none over 35 words |
 
 ---
 
@@ -255,8 +226,9 @@ PR #11 (the Kommerce 101 course frame) stays parked on its own branch. This work
 
 - **Auto mode.** When live writes ship, step 4 needs one paragraph changed and one callout
   removed. Nothing else on the page depends on it.
-- **Both library skills are drafts.** `status: draft` in their frontmatter. The page documents
-  them as the procedure because they are what the operator runs, but if they are revised the
-  page's step 1 and step 2 descriptions need rechecking.
-- **No screenshots.** Fifteen `<Frame>` placeholders already exist elsewhere in the wiki with
-  no images behind them. This page does not add more empty frames; it adds none.
+- **Both library skills are drafts.** `status: draft` in their frontmatter. The page
+  documents them because they are what the operator runs, but if they are revised, steps 1
+  and 2 need rechecking.
+- **No screenshots.** The demo-brand blocker is unchanged.
+- **The site is one page.** Anything the old twenty-four pages carried — onboarding, the
+  account audit, video and creators, the glossary — is now only in git history.

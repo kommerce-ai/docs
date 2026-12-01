@@ -1,65 +1,105 @@
 ---
-title: "Introduction"
-description: "Kommerce is an AI brand department — onboarding, research, creative testing and scaling, run as one system with a human operator on every account."
+title: "How to generate static ads with Figma, Claude and Kommerce"
+sidebarTitle: "Static ads"
+description: "One test from a blank page to live ads, with the engine watching the spend."
 public: true
 ---
 
-Kommerce runs a performance marketing department as one system: it onboards the brand, audits the account, generates and tests creative, and scales what wins.
+Static ads are the cheapest way to find out whether a new angle sells. This page runs one test end to end: Claude plans it and writes it, Figma builds it, Kommerce funds it and judges it.
 
-Every account is paired with a human operator. The system does the volume; the operator decides what goes live.
+It takes two sittings. The first ends with finished statics on the board. The second ends with ads live and the engine watching the money.
 
-## How the work runs
+## Before you start
 
-<Steps>
-  <Step title="Onboard the brand">
-    Brand details, products and assets, and access to the Meta ad account. This is the context everything downstream reads from.
-  </Step>
-  <Step title="Audit and research">
-    Check the account is trustworthy before spending against it, and find the angles worth testing.
-  </Step>
-  <Step title="Test creative">
-    Turn angles into briefs, briefs into ads, and ads into tests that run against a break-even bar.
-  </Step>
-  <Step title="Scale the winners">
-    An idea that proves itself twice gets real budget behind it.
-  </Step>
-</Steps>
+- **The brand is set up in Kommerce**, with personas, products and unit economics filled in. Everything downstream reads from those.
+- **The brand has a Figma creative board.** Boards are built once, at onboarding. This run adds a test to a board that already exists; it never builds one.
+- **Claude has both connections**, Kommerce and Figma. The Kommerce connection is for operators only, so brand logins are refused.
+- **There is enough in the wallet** for the images you are about to make.
 
-<Info>
-  Kommerce is a managed service. The department is installed into your business and run alongside your team — it isn't a tool you're left to operate on your own.
-</Info>
+## Step 1. Plan the test and write the brief
 
-## How you stay in control
+Ask Claude to plan a statics test for the brand, and the brief builder reads the account before it thinks. The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
 
-- **Nothing spends without approval.** Ads publish **paused**; a person activates them.
-- **Generation is quoted first.** You see the cost before credits move, never after.
-- **Every action is attributed.** Who did what, for which brand, and what happened.
+Every label it uses comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one. Every line in the hypothesis and the evidence carries a tag saying where it came from, and a line with no tag does not make it in.
 
-## Where it plugs in
+Then it stops and confirms the strategy with you, in two rounds.
 
-Kommerce works with the stack you already run — Shopify, Meta, Google, TikTok, Slack and ClickUp. Operators can also drive it from Claude through [the MCP connection](/operator-wiki/resources/mcp).
+| Round | What you choose |
+| --- | --- |
+| **Mode** | Statics, video, creators or motion, recommended one first, with the evidence behind the recommendation |
+| **Plan** | Two to four complete packages, one line each: the question, the persona, the volume in ad sets by statics, the budget |
 
-## Verticals
+It asks once. It does not interview you.
 
-Tailored versions of the department run for supplements and nutraceuticals, food and beverage, skincare and beauty, home services, and ecommerce and DTC.
+What comes back is a test, not just a brief: the question it settles, the one thing being varied, what is held constant, the versions, the bar to beat, and a brief per version carrying its on-image copy and its Meta ad text.
 
-## Using the product
+## Step 2. Build the statics on the board
 
-<CardGroup cols={2}>
-  <Card title="Client success" icon="handshake" href="/operator-wiki/client-success/onboarding">
-    Onboarding a client, auditing the account, and running the relationship.
-  </Card>
-  <Card title="Delivery" icon="diagram-project" href="/operator-wiki/delivery/process">
-    How the work runs — research, briefs, approvals and handoffs.
-  </Card>
-  <Card title="Creative testing" icon="flask" href="/operator-wiki/creative-testing/overview">
-    Finding, briefing and validating creative ideas.
-  </Card>
-  <Card title="Performance" icon="chart-line" href="/operator-wiki/performance/meta-basics">
-    Publishing, monitoring, and scaling what wins.
-  </Card>
-</CardGroup>
+Ask Claude to add the test to the brand's Figma board.
 
-<Card title="Reference" icon="book" href="/operator-wiki/resources/glossary">
-  Terminology, templates, frameworks, Skills and the MCP connection.
-</Card>
+Run the static generator for this, not the brief builder. The generator calls the brief builder itself, so step 1 happens inside it. Running both yourself plans the same test twice.
+
+It reads the board's earlier tests and the brand's own briefs for reference, then makes the backplates, reusing what the board already has, generating new ones, or editing real product photography. It checks its own work as it goes: it crops in on the product and the label, comments on whichever region is at fault, and edits until the plate passes. Finished statics go on the Ad Statics page in all three shapes, four-by-five, square and nine-by-sixteen, built from the board's own components.
+
+<Warning>
+  **Generation is quoted before it spends.** You see the image count and the dollar figure, and nothing moves until you confirm. Every edit and every reroll is its own quote. The wallet is a hard ceiling: a run that would take you past it is refused outright, never half-finished.
+</Warning>
+
+Nothing reaches Kommerce or Meta from this step. The default is Figma only. Saving the test and its briefs into Kommerce is a separate yes.
+
+## Step 3. Launch it paused
+
+Import the approved statics, create the test as a draft, write a brief against each version, then publish against the test.
+
+Publishing plans first. Claude shows you the campaign, the ad sets and the ads it is about to create, and applies that plan only once you have seen it.
+
+<Warning>
+  **Ads are created paused.** Turning spend on takes three things at once: the brand has to allow live changes from the connection, a person has to approve the plan through its link, and there has to be room under the brand's daily cap. Until all three hold, nothing spends.
+</Warning>
+
+## Step 4. Watch it and move the money
+
+Set the test's daily ceiling and turn the engine on in shadow mode.
+
+How it funds each idea and judges it:
+
+| Rule | Where it sits |
+| --- | --- |
+| **Money per idea** | Two and a half times break-even cost per order |
+| **Test window** | Six days |
+| **Nothing is judged before** | Seventy-two hours |
+| **Paused** | At twice break-even, once the chance of landing at or under the bar falls below one in twenty |
+| **Killed** | At three times break-even, on no orders at all, or on that same one-in-twenty chance |
+| **Passed** | When there is a nine-in-ten chance the true cost per order is at or under the bar |
+| **A pass is confirmed** | Only after it holds over another two times break-even of fresh spend |
+| **Earned more money** | An idea tracking under the bar, and at least three in five likely to hold there, gets another break-even's worth at a time |
+| **Hard ceiling** | Ten times break-even |
+
+Every forty-eight hours the engine judges each ad set and proposes what to change. Those proposals are deliberately slow:
+
+| Brake | Value |
+| --- | --- |
+| **An ad set changes** | At most once every forty-eight hours |
+| **A budget moves** | By at most a fifth |
+| **No running ad set drops below** | Half of an even share |
+| **Raises stop at** | The daily ceiling you set |
+
+Where each ad set holds its own budget, money moves toward whichever version is most likely to be the best one and the total stays where it is. Where the campaign holds the budget, the engine only pauses and flags a version that is being starved, because Meta owns the money in that setup.
+
+Three account-level brakes stop new launches outright, whatever the test is doing:
+
+- The account spent yesterday and bought nothing.
+- Cost per thousand impressions is running at more than twice its two-week median.
+- The account's cost per order has been above one and a half times break-even for three days.
+
+<Note>
+  **The engine does not touch Meta yet.** Shadow mode logs every change it would make and makes none of them, so you apply the ones you agree with. Automatic budget shifting is not available; that arrives with the engine's live writes.
+</Note>
+
+Applying a move works like publishing does. It is planned first, and approved through its link.
+
+## When the window closes
+
+Conclude the test. Claude drafts the verdict from the numbers, and your words are what gets saved against it.
+
+Then record what the test settled as a learning. That is what the next brief reads as evidence, and it is why the second test on an account costs less to run than the first.
