@@ -2,11 +2,11 @@
 
 **Date:** 2026-12-01
 **Status:** built
-**Output:** five pages. One walkthrough at `/`, plus four one-time setup pages under it.
+**Output:** six pages. One walkthrough at `/`, plus five one-time setup pages under it.
 
 > **Revised twice on 2026-12-01.** First version: a new page above twenty-four existing ones.
 > Second: the wiki cut back to that page alone. Third, this one: prerequisites pulled out of the
-> walkthrough into four setup pages of their own, and screenshot slots marked through both.
+> walkthrough into five setup pages of their own, and screenshot slots marked through both.
 > Section 2, the verified facts, has not changed and is still the source of every number.
 
 ---
@@ -21,7 +21,7 @@ it can run, done once per operator or once per brand.
 
 | Question | Decision |
 | --- | --- |
-| Deliverable | One walkthrough at `/`, four setup pages under it |
+| Deliverable | One walkthrough at `/`, five setup pages under it |
 | Setup shape | A nested sidebar group, "Prerequisites & setup", not separate top-level pages |
 | Site name | "Kommerce wiki" |
 | Toolchain | Claude with Kommerce and Figma. ChatGPT is not mentioned. |
@@ -137,13 +137,14 @@ this plainly rather than documenting a capability that does not exist.
   Prerequisites & setup
     /setup/kommerce-mcp    1. Connect Claude to Kommerce
     /setup/figma-mcp       2. Connect Claude to Figma
-    /setup/brand-setup     3. Set up the brand in Kommerce
-    /setup/figma-board     4. Generate the brand's Figma board
+    /setup/skills          3. Install the skills
+    /setup/brand-setup     4. Set up the brand in Kommerce
+    /setup/figma-board     5. Generate the brand's Figma board
 ```
 
-The walkthrough opens with a four-card prerequisites section, then the four steps, then
+The walkthrough opens with a five-card prerequisites section, then the four steps, then
 concluding the test. The setup pages are numbered in the order they have to happen: both
-connections, then the brand, then the board, which needs all three.
+connections, then the skills, then the brand, then the board, which needs all four.
 
 **Where the setup content came from.** Three of the four are recovered from pages deleted in the
 reset, at `4384206`: the Kommerce connection from `resources/mcp.mdx`, the brand setup from
@@ -157,6 +158,21 @@ server is the only one that works, and writing outside your own drafts needs a F
 matches the board generator's own prerequisite, which asks for a team where the user holds a Full
 seat. Figma does not publish a Claude desktop click path, so the page links to the connector
 directory and Figma's remote-install guide instead of inventing one.
+
+**"Skill" means two different things, and the page says so.** Five **Kommerce Skills** run
+inside the product through the connection and need no installation: `meta-ad-copywriter`,
+`long-form-static-creator`, `ad-image-director`, `meta-account-audit` and `daily-pulse`,
+confirmed live via `skill_list`. The three procedures this workflow runs are **library skills**,
+markdown files loaded into Claude. Conflating them sends a reader looking for a brief builder
+inside the product, where there isn't one. The install page leads with the distinction.
+
+**The library repository is private; this site is public.** So the page names the library and
+says access comes with an operator account, without publishing a clone URL. That is a judgment
+call, not a rule: adding the URL is one line if the owner wants it there.
+
+**Copy the folder, not the file.** Each library skill reads `references/` on every run and the
+brief builder will not deliver until `check_brief.py` passes. Copying `SKILL.md` alone loads a
+skill that fails partway through, which is the worst failure shape, so it is a callout.
 
 **Client names are excluded.** The board generator names two real client boards and a Figma file
 key as structural references. Neither appears on the page: `AGENTS.md` bars client names from
@@ -198,7 +214,7 @@ setup pages carry their own, each on a point where money moves or an account is 
 - `name` is "Kommerce wiki"; `description` is "Creative strategy with Kommerce — planning,
   building and testing static ads."
 - `navigation` is one group, "Creative Strategy with Kommerce", holding `index` and a nested
-  group, "Prerequisites & setup", holding the four setup pages. No `tabs` key: a single tab
+  group, "Prerequisites & setup", holding the five setup pages. No `tabs` key: a single tab
   renders as a one-item tab bar, which looks like a mistake.
 - Five wildcard redirects onto `/`: `/operator-wiki`, `/operator-wiki/:slug*`, `/brands-wiki`,
   `/brands-wiki/:slug*`, `/quickstart`. Inbound links from the old site land on something.
@@ -219,7 +235,7 @@ site shape that no longer exists. Rebase or close.
 | Figma server facts match Figma's own published docs | Pass, sourced per claim |
 | No client names or Figma file keys in any page | Pass |
 | `mint broken-links` | No broken links |
-| All five pages serve | 200 |
+| All six pages serve | 200 |
 | All five redirects land on `/` | 307 then 200 |
 | `/AGENTS` and `docs/specs/` do not serve | 404 |
 | Walkthrough prose: em-dashes, callouts, sentence length | 0, 3, none over 35 words |
@@ -228,14 +244,20 @@ site shape that no longer exists. Rebase or close.
 
 ## 7. Known gaps, recorded not hidden
 
-- **Screenshots are marked, not shot.** Eight slots sit in the pages as `{/* SCREENSHOT: … */}`
+- **Screenshots are marked, not shot.** Nine slots sit in the pages as `{/* SCREENSHOT: … */}`
   comments, which render nothing. Each is listed in `images/CAPTURE-LIST.md` with what to shoot
   and what to scrub. All eight are blocked on the same thing: **no demo brand with fabricated
   data exists**, and the site is public, so no live client account may be captured.
+- **The skill install path is described, not specified.** The library README gives two methods,
+  copying the folder or pointing Claude at the repository, and neither names a directory. The page
+  says "the directory Claude loads skills from" rather than naming one that may not match the
+  reader's setup.
 - **Auto mode.** When live writes ship, step 4 needs one paragraph changed and one callout
   removed. Nothing else depends on it.
-- **All three library skills are drafts.** `status: draft` in their frontmatter. If they are
-  revised, the walkthrough's steps 1 and 2 and the board page need rechecking.
+- **All three library skills are drafts.** `status: draft` in their frontmatter, and the
+  library's own scale says draft means still changing. The whole documented workflow rests on
+  them. The install page says so plainly and tells the reader to trust the skill over the page.
+  If they are revised, steps 1 and 2 and the board page need rechecking.
 - **The Claude-side Figma connector steps are unverified.** Figma's docs point at Claude's
   connector directory without reproducing its steps, so the page links rather than instructs. If
   that entry moves, the page needs a new link, not new instructions.

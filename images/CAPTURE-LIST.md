@@ -31,6 +31,7 @@ seeded, the pages ship as prose and the slots stay as MDX comments, which render
 | --- | --- | --- | --- |
 | `kommerce-connector-approval` | `setup/kommerce-mcp` | The Kommerce consent screen in Claude, showing the four scopes | The signed-in operator's email |
 | `figma-connector-signin` | `setup/figma-mcp` | The Figma sign-in prompt raised by Claude | Figma account name, team list |
+| `skills-loaded` | `setup/skills` | Claude listing the three library skills by name | Local file paths, repository names, other projects' skills |
 | `brands-add-a-brand` | `setup/brand-setup` | The **Add a brand** form, filled with demo values | Other brands visible behind the modal |
 | `figma-board-pages` | `setup/figma-board` | The finished page list in the Figma sidebar | File name and team in the breadcrumb |
 | `step1-strategy-check` | `index` | The two-round strategy question in Claude | Brand name, real persona labels |

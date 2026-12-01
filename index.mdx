@@ -11,7 +11,7 @@ It takes two sittings. The first ends with finished statics on the board. The se
 
 ## Prerequisites and setup
 
-Four things have to be true before any of this runs. Each is set up once, and each has its own page.
+Five things have to be true before any of this runs. Each is set up once, and each has its own page.
 
 <CardGroup cols={2}>
   <Card title="1. Connect Claude to Kommerce" icon="plug" href="/setup/kommerce-mcp">
@@ -20,10 +20,13 @@ Four things have to be true before any of this runs. Each is set up once, and ea
   <Card title="2. Connect Claude to Figma" icon="pen-ruler" href="/setup/figma-mcp">
     The remote server, not the desktop one, and a Full seat on the team that owns the board.
   </Card>
-  <Card title="3. Set up the brand in Kommerce" icon="box" href="/setup/brand-setup">
+  <Card title="3. Install the skills" icon="puzzle-piece" href="/setup/skills">
+    The three procedures that drive this. Not the same thing as the Skills already inside Kommerce.
+  </Card>
+  <Card title="4. Set up the brand in Kommerce" icon="box" href="/setup/brand-setup">
     Products with real descriptions and photos, Meta verified, and a true break-even bar.
   </Card>
-  <Card title="4. Generate the brand's Figma board" icon="table-cells" href="/setup/figma-board">
+  <Card title="5. Generate the brand's Figma board" icon="table-cells" href="/setup/figma-board">
     Built once, in one sitting. Every test after that is appended to it.
   </Card>
 </CardGroup>
@@ -32,7 +35,7 @@ One thing that is not setup and is worth checking each time: there has to be eno
 
 ## Step 1. Plan the test and write the brief
 
-Ask Claude to plan a statics test for the brand, and the brief builder reads the account before it thinks. The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
+Ask Claude to plan a statics test for the brand. [`creative-brief-builder`](/setup/skills) reads the account before it thinks. The brand guide, personas and economics first. Then what past tests established, which personas and angles are working, and which questions have already been answered, so it does not pay to re-run a test you have already run. When the angle, the offer or the format is new to the account, it pulls competitor ads as well.
 
 Every label it uses comes from the brand's own values in Kommerce: persona, awareness, angle, goal. It does not invent one or reword one. Every line in the hypothesis and the evidence carries a tag saying where it came from, and a line with no tag does not make it in.
 
@@ -53,7 +56,7 @@ What comes back is a test, not just a brief: the question it settles, the one th
 
 Ask Claude to add the test to the brand's Figma board.
 
-Run the static generator for this, not the brief builder. The generator calls the brief builder itself, so step 1 happens inside it. Running both yourself plans the same test twice.
+Run [`figma-static-generation`](/setup/skills) for this, not the brief builder. The generator calls the brief builder itself, so step 1 happens inside it. Running both yourself plans the same test twice.
 
 It reads the board's earlier tests and the brand's own briefs for reference, then makes the backplates, reusing what the board already has, generating new ones, or editing real product photography. It checks its own work as it goes: it crops in on the product and the label, comments on whichever region is at fault, and edits until the plate passes. Finished statics go on the Ad Statics page in all three shapes, four-by-five, square and nine-by-sixteen, built from the board's own components.
 
