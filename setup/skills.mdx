@@ -1,23 +1,63 @@
 ---
 title: "Install the skills"
 sidebarTitle: "3. Install the skills"
-description: "The three procedures this workflow runs, and how to load them into Claude."
+description: "The three procedures this workflow runs, what each one does, and how to load them into Claude."
 public: true
 ---
 
 Three procedures drive everything here. They are markdown files that Claude reads and follows, kept in the Kommerce library.
-
-| Skill | What it does | Used in |
-| --- | --- | --- |
-| **figma-board-generation** | Builds a brand's creative board from the agency's reference boards. Once, at onboarding | [Setup 5](/setup/figma-board) |
-| **creative-brief-builder** | Plans the test and writes a brief per version. Four modes; this workflow uses statics | Step 1 |
-| **figma-static-generation** | Appends one new test's statics to the brand's existing board. Calls the brief builder itself | Step 2 |
 
 Install all three. The board generator runs once per brand and the other two run on every test, but the static generator calls the brief builder directly, so a missing brief builder stops a run that never mentioned it.
 
 <Note>
   The library is a private repository. Access comes with your operator account. If you cannot open it, ask your operator lead rather than working from a copy someone sent you — a stale copy is worse than none, because it still runs.
 </Note>
+
+## figma-board-generation
+
+Builds a brand's creative board. Once, at onboarding, in one sitting of roughly one to two hours. Covered in [setup 5](/setup/figma-board).
+
+It copies the page structure of an existing reference board and fills every page with the brand's own data: real images, logo, brand book, components, ad library and asset library. It ends with one test already placed, which becomes the model every later test is appended against.
+
+Two points need your yes: spending from the wallet, and whether anything beyond the generated images is saved into Kommerce. It never publishes to Meta.
+
+## creative-brief-builder
+
+Plans the test and writes a brief for each version. No Figma. Used in step 1 of the walkthrough.
+
+The unit of work is a **test**, not a brief: a brief exists only to supply one version of one test. Four modes are available — statics, video, creators and motion — and this workflow uses statics. Every claim in the hypothesis and the evidence cites a tagged source from the account or from competitor research, never instinct, and every label comes from the brand's own values rather than being invented.
+
+### What the copy rests on
+
+The copy brief is not written by feel. It applies four sources, each deciding something different.
+
+| Source | What it decides |
+| --- | --- |
+| **Eugene Schwartz**, *Breakthrough Advertising* | The reader's awareness level decides what the headline has to do. Someone who has never heard of the problem needs a different opening line from someone comparing two brands |
+| **John Caples**, *Tested Advertising Methods* | Which appeal to lead on, in order of pull: self-interest, news, curiosity, then quick and easy |
+| **David Ogilvy** | The headline carries the ad. Far more people read it than read anything else, so it gets the work |
+| **Harry Dry**, Marketing Examples | The three-question gate every headline must clear: can you picture it, can it be proved false, could nobody else say it |
+
+Every headline goes through that gate, and where one fails the brief names the failure rather than quietly shipping it. Every line of copy names its source — customer language, a past learning, a pattern, or the brand guide.
+
+What comes back per version: the headline job for that awareness level, three ranked headline options, a subline, the offer line, the call to action, and the Meta ad text fields with character counts.
+
+## figma-static-generation
+
+Takes a statics test and puts its finished ads on the board that already exists. Used in step 2. One sitting, roughly 45 to 90 minutes, with three points that need your yes.
+
+It never rebuilds the board and never edits a test section already on it. It only appends.
+
+How a run goes:
+
+- **Reads the board** — previous tests, components, assets — and the brand's tests and briefs in Kommerce, so the new test matches what is already there.
+- **Gets the test planned**, calling the brief builder in statics mode if you do not already have a brief.
+- **Picks where each image comes from.** Reuse first, because it costs nothing and is already on-brand: an image on the board, an approved creative, a custom scene generated from a prompt, an edit of a real photo, or a template over a product base.
+- **Generates the plates text-free.** The copy lives in the Figma overlay so it stays editable, rather than being baked into the picture.
+- **Checks its own work.** It crops in on the label and compares the product name, variant, size, logo and packaging version against the catalogue, comments on the region at fault as an instruction rather than a complaint, then edits. Each fix is a fresh quote.
+- **Builds the finished ads** in all three shapes, four-by-five, square and nine-by-sixteen, on the Ad Statics page, from the board's own components.
+
+Matched versions share one plate and differ only in the words being tested. That is what keeps the test a fair one: if the picture changed too, you would not know which change moved the number.
 
 ## Installing one
 

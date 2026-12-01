@@ -166,6 +166,15 @@ five Skills that run inside the product through the connection. That contrast wa
 noted here only so the next person does not re-add it as a missing piece — the product's own
 Skills exist, and they are deliberately out of scope for this page.
 
+The page carries a section per skill rather than a table alone, because what each one does is the
+thing a reader needs before deciding which to run. The brief builder's section names the four
+sources its copy rests on — Schwartz on awareness, Caples on appeals, Ogilvy on the headline
+carrying the ad, and Harry Dry's three-question gate — taken from `references/copywriting.md`,
+which the skill reads on every run. The static generator's section describes the run: read the
+board, plan each plate, generate text-free so the copy stays editable in Figma, crop in on the
+label to check it, then append. Matched versions sharing one plate is called out, because it is
+what makes the test fair rather than a detail of how images are made.
+
 **The library repository is private; this site is public.** So the page names the library and
 says access comes with an operator account, without publishing a clone URL. That is a judgment
 call, not a rule: adding the URL is one line if the owner wants it there.
