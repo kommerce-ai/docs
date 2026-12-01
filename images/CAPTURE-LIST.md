@@ -40,6 +40,7 @@ its evidence.
 | --- | --- | --- |
 | `creative/brief-builder-start.png` | `index`, step 1 | The skill invoked by name, and the plan it states before touching the account |
 | `creative/brief-builder-strategy-check.png` | `index`, step 1 | Round two of the strategy check, three complete packages |
+| `creative/statics-on-the-board.png` | `index`, step 2 | Two finished test sections on the Ad Statics page. **Shows a $49 offer, competitor price ranges and own cost per lead — placed on the owner's explicit instruction, against the no-pricing boundary in AGENTS.md** |
 
 ### Outstanding
 
@@ -50,7 +51,6 @@ its evidence.
 | `skills-loaded` | `setup/skills` | Claude listing the three skills by name | Local file paths, repository names, other projects' skills |
 | `brands-add-a-brand` | `setup/brand-setup` | The **Add a brand** form, filled with demo values | Other brands visible behind the modal |
 | `figma-board-pages` | `setup/figma-board` | The finished page list in the Figma sidebar | File name and team in the breadcrumb |
-| `step2-ad-statics-page` | `index` | Finished statics on the Ad Statics page | Real product shots, brand marks |
 | `step3-publish-plan` | `index` | The publish plan before it is applied | `act_` id, campaign names, budgets |
 | `step4-shadow-proposals` | `index` | The engine's logged proposals in shadow mode | Spend and CPA figures |
 
