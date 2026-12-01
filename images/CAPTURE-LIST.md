@@ -40,6 +40,7 @@ its evidence.
 | --- | --- | --- |
 | `creative/brief-builder-start.png` | `index`, step 1 | The skill invoked by name, and the plan it states before touching the account |
 | `creative/brief-builder-strategy-check.png` | `index`, step 1 | Round two of the strategy check, three complete packages |
+| `creative/static-generator-start.png` | `index`, step 2 | The skill invoked by name; it renumbers around the existing test, defaults to Figma only, and stops for the board link |
 | `creative/statics-on-the-board.png` | `index`, step 2 | Two finished test sections on the Ad Statics page. **Shows a $49 offer, competitor price ranges and own cost per lead — placed on the owner's explicit instruction, against the no-pricing boundary in AGENTS.md** |
 
 ### Outstanding

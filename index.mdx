@@ -65,6 +65,10 @@ Ask Claude to add the test to the brand's Figma board.
 
 Run [`figma-static-generation`](/setup/skills) for this, not the brief builder. The generator calls the brief builder itself, so step 1 happens inside it. Running both yourself plans the same test twice.
 
+<Frame caption="Three things happen before anything is built: it renumbers around the test already on the board rather than overwriting it, it defaults to Figma only, and it stops until it has the board link.">
+  <img src="/images/creative/static-generator-start.png" alt="A Claude conversation. The operator asks for statics to be generated for their briefs in their Figma board, invoking the figma-static-generation skill. Claude replies that the board already holds a first test, so it will renumber its own tests and check each new headline against the existing ads, flagging repeats rather than swapping them silently. It confirms Figma access is fine and says it will keep the tests in Figma only unless told otherwise, saving nothing in Kommerce. It ends by saying it is stopped until it is given the board link, after which it will read the board's pages, components and assets and show the headline check before anything goes on the board." />
+</Frame>
+
 It reads the board's earlier tests and the brand's own briefs for reference, then makes the backplates, reusing what the board already has, generating new ones, or editing real product photography. It checks its own work as it goes: it crops in on the product and the label, comments on whichever region is at fault, and edits until the plate passes. Finished statics go on the Ad Statics page in all three shapes, four-by-five, square and nine-by-sixteen, built from the board's own components.
 
 <Warning>
