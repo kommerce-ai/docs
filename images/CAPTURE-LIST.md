@@ -23,8 +23,11 @@ unreviewed frame cannot reach a public deploy.
 ## The source that works
 
 **Kommerce running the workflow on its own brand.** No client account, no fabricated data
-needed. That is where the placed shots below came from, and it is the source to use for the
-rest.
+needed. That is the source to use for the outstanding shots.
+
+Two placed shots are exceptions the owner made by name, each recorded in the table below:
+`statics-on-the-board.png` publishes pricing, and `test-engine-read.png` publishes a live
+account's figures. Neither sets a precedent — ask before publishing a third.
 
 Captures from a client account are excluded outright. Five were offered on 2026-12-01 and all
 five were rejected: two product dashboards carrying blended ROAS, profit per order and a brand
@@ -43,6 +46,7 @@ its evidence.
 | `creative/brief-creative-table.png` | `index`, step 1 | The creative table from a finished brief. **Cropped: row B1 removed because it cited a named client with revenue figures** |
 | `creative/static-generator-start.png` | `index`, step 2 | The skill invoked by name; it renumbers around the existing test, defaults to Figma only, and stops for the board link |
 | `creative/statics-on-the-board.png` | `index`, step 2 | Two finished test sections on the Ad Statics page. **Shows a $49 offer, competitor price ranges and own cost per lead — placed on the owner's explicit instruction, against the no-pricing boundary in AGENTS.md** |
+| `creative/test-engine-read.png` | `index`, step 4 | The Test engine panel: mode and strictness, both versions' reads, and the action log. **Carries a live account's spend, order counts, cost-per-order ranges and break-even — placed on the owner's explicit instruction, against the no-client-data rule above. Not Kommerce's own brand: that brand has no tests. No brand name, `act_` id or email is in frame** |
 
 ### Outstanding
 
@@ -54,7 +58,6 @@ its evidence.
 | `brands-add-a-brand` | `setup/brand-setup` | The **Add a brand** form, filled with demo values | Other brands visible behind the modal |
 | `figma-board-pages` | `setup/figma-board` | The finished page list in the Figma sidebar | File name and team in the breadcrumb |
 | `step3-publish-plan` | `index` | The publish plan before it is applied | `act_` id, campaign names, budgets |
-| `step4-shadow-proposals` | `index` | The engine's logged proposals in shadow mode | Spend and CPA figures |
 
 ## Where files go
 
