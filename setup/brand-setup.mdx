@@ -1,68 +1,121 @@
 ---
-title: "Set up the brand in Kommerce"
+title: "Set up your brand in Kommerce"
 sidebarTitle: "4. Set up the brand"
-description: "Products, images, Meta access and the break-even bar. Everything downstream reads from these."
+description: "Check the brand guide, personas, products and numbers after onboarding. Everything downstream reads from these."
 public: true
 ---
 
-A statics test reads the brand record at every step: the brief builder reads it to choose an angle, the generator reads it to make images that look like the brand, and the engine reads it to know what an order is allowed to cost. Thin input here produces weak creative no matter how good the brief is.
+You are onboarded and your brand exists in Kommerce. Before any test runs, go through the record and make it right.
 
-## Adding the brand
+A statics test reads this record at every step. The brief builder reads it to choose an angle and to write in your voice, the generator reads it to make images that look like your brand, and the engine reads it to know what an order is allowed to cost. Thin input here produces weak creative no matter how good the brief is.
 
-Open **Brands** and click **Add a brand**. Enter the name and email, and the website if you have it. The website is worth supplying: it is what the AI prefill reads.
+## Start here
 
-Creating a brand also provisions its workspace, a member-only Slack channel, a ClickUp space and a Drive folder.
+Open **Brand settings**. Most of what is already in there was drafted from your website before you arrived, which makes it close rather than correct. That is the thing to fix.
+
+| Check | Read by | What wrong looks like |
+| --- | --- | --- |
+| **Brand guide** | Every line of copy and every image | Ads that sound like your category instead of like you |
+| **Personas** | The brief builder, choosing who a test speaks to | A test aimed at a buyer you do not have |
+| **Products** | The generator, building the picture | A plate that gets your own packaging wrong |
+| **Guardrails** | The check that runs on every creative | Work rejected for a rule you never set |
+| **Your numbers** | Every verdict in step 4 | Winners that do not survive contact with real margins |
+
+Onboarding assigns all of this to you, not to your operator. It is your brand, your voice and your margins, and nobody else can confirm them.
+
+## The brand guide
+
+This is the one that changes the most output. It holds:
+
+- **Voice** — the tone, and the few words that describe it. This is what copy is written against.
+- **Identity** — tagline, one-liner, logo, the call to action you want on an ad.
+- **Design** — palette with a role per colour, typography, and a description of how the brand looks.
+- **Direction** — photography, light, materials, composition, and free notes.
+- **Rules** — what never to say, what to avoid in copy, in images and in video, and anything compliance requires.
+
+Every field records where it came from, so you can tell what a machine drafted from your website and what a person confirmed. Read the drafted ones first.
+
+<Note>
+  The rules are the highest-leverage part and the part most often left empty. A claim you are not allowed to make, a competitor you will not name, a word your category overuses — each one you write down is a rejection you do not have to make later.
+</Note>
+
+## Personas
+
+Personas decide who a test speaks to. Each carries a pain point, what motivates that buyer, and the objections they bring.
+
+They come in three states:
+
+| State | What it means |
+| --- | --- |
+| **Active** | In use. The brief builder picks from these |
+| **Suggested** | Found in your own existing ads and waiting on you. Each comes with the ads it was drawn from |
+| **Archived** | Kept, not used |
+
+Suggested personas are worth your time, because they were derived from ads you already ran rather than invented. Accept the ones that are real, archive the ones that are not. A suggested persona nobody decides on simply never gets used.
+
+## Products
+
+Each product needs a name, a real description, its facts, its price and its link.
+
+Product photos are not decoration here. The static generator edits real product photography into backplates, then crops in on the product and compares the name, variant, size, logo and packaging against your catalogue. A product with one line of description and no photos gives it nothing to work with, and nothing to check itself against.
+
+Kommerce tracks image health per product — whether there is a hero image, and how many images carry alt text. Fix the products with neither first.
+
+<Note>
+  Review themes are the richest source of ad copy you have. Your customers describe the product better than you do, and their words become headlines almost verbatim.
+</Note>
+
+## Guardrails
+
+Guardrails are the rules every creative is checked against before it reaches you. Each one names what it checks, which dimension it belongs to, and whether it applies to copy, images or video.
+
+Some arrive as defaults. Others are drafted at onboarding from what you said then, and those are the ones to read now — a rule written in week one can contradict the brand guide you have since corrected. Proposed rules do nothing until a person accepts them.
+
+## Your numbers
+
+This is the step most often skipped and then regretted. It is the bar every verdict in step 4 is measured against.
+
+Break-even is calculated, not typed. It needs:
+
+| Input | Where it comes from |
+| --- | --- |
+| **Price per product** | Your catalogue |
+| **Unit cost per product** | You |
+| **Shipping and pick-and-pack per order** | You |
+| **Return rate** | You |
+
+Until every product carries a cost, there is no break-even figure at all, and Kommerce says so rather than guessing. Where a bar has to be estimated from order value and break-even return instead, it is **marked as assumed**, and every verdict built on it inherits that uncertainty.
+
+**Give your break-even, not your target.** The target sits below break-even by the margin you want to keep. Using it does two invisible things: ideas that were actually profitable get killed for missing a bar they never had to clear, and the confidence maths is measured against the wrong line, so a pass means less than it looks.
 
 <Warning>
-  Always send the invite from Kommerce. A brand that signs up without the one-time code lands as a self-serve brand that is not attached to you, and there is no clean way to re-parent it.
+  The second is worse. It produces winners that do not scale, and you find out after putting real budget behind one. If you do not have exact unit costs yet, give a range and use the pessimistic end.
 </Warning>
 
-{/* SCREENSHOT: brands-add-a-brand — the Add a brand form, demo brand only. See images/CAPTURE-LIST.md */}
+## Connecting Meta
 
-## The three steps
+This is the step that stalls most often, and the one that cannot be drafted for you — it happens inside your own Business Manager.
 
-| Step | Produces | Can be AI-drafted |
-| --- | --- | --- |
-| **Brand details** | Identity, voice, ICP, competitors, budget | Yes, from the website |
-| **Products & assets** | Products, logo, photos, website | Yes |
-| **Connect Meta ad account** | Partner access to your Business Manager | No |
+<Steps>
+  <Step title="Copy the ID Kommerce shows you">
+    The control is labelled **Copy agency ID**.
+  </Step>
+  <Step title="Grant partner access in Meta">
+    Scoped to the ad account, Page and pixel. You stay the owner and can revoke it at any time.
+  </Step>
+  <Step title="Enter your ad account ID">
+    In the form `act_` followed by the number.
+  </Step>
+  <Step title="Kommerce verifies it">
+    A live call to Meta checks the access actually landed. This step goes from not started, to submitted, to done, because it is verified rather than taken on trust.
+  </Step>
+</Steps>
 
-The split that works in practice is you taking the first two and the brand taking the third. The first two are faster from the website scrape. The third has to happen inside their own Business Manager.
-
-Connect Meta behaves differently from the other two: it goes from not started, to submitted, to done, because Kommerce verifies it with Meta rather than taking anyone's word for it.
+You only ever submit your own ad account ID, and no other brand's accounts are ever shown to you.
 
 <Note>
   The status chip reads **Waiting on agency**, not "waiting on operator". That is the literal value the app emits. It has not been renamed.
 </Note>
-
-## Products and images
-
-Each product needs a name, a real description, its facts, and imagery.
-
-Product photos are not decoration here. The static generator edits real product photography into backplates and crops in on the product to check its own work. A product with one line of description and no photos gives generation nothing to work with.
-
-Review themes are the richest source of ad copy you have. Customers describe the product better than the brand does, and their words become headlines almost verbatim.
-
-## Connecting Meta
-
-This is the step that stalls most often.
-
-<Steps>
-  <Step title="The brand copies your agency ID">
-    Kommerce shows your Business Manager ID with a copy button. The control is labelled **Copy agency ID**.
-  </Step>
-  <Step title="They grant partner access in Meta">
-    Scoped to the ad account, page and pixel. They stay the owner and can revoke it at any time.
-  </Step>
-  <Step title="They enter their own ad account ID">
-    In the form `act_` followed by the number.
-  </Step>
-  <Step title="Kommerce verifies">
-    A live call using your credentials checks whether that account now appears in your accessible client accounts.
-  </Step>
-</Steps>
-
-The brand only ever submits their own ad account ID. Your list of other clients' accounts is never shown to them.
 
 ### When verification fails
 
@@ -70,36 +123,17 @@ Work through these in order. The first is by far the most common.
 
 | Cause | Fix |
 | --- | --- |
-| Access granted to the wrong Business Manager | Re-check the agency ID they pasted against the one Kommerce shows |
+| Access granted to the wrong Business Manager | Re-check the ID you pasted against the one Kommerce shows |
 | Not yet propagated | Wait and retry |
 | Wrong ID type | It must be the ad account, `act_` prefixed |
 | Partner added but assets not assigned | Adding the partner is not enough on its own |
-| Already linked to another brand | Find the other brand. Do not unlink blindly |
+| Already linked to another brand | Raise it rather than unlinking. An ad account can belong to one brand only |
 
-An ad account can be linked to one brand only. A successful lookup proves the ID is in your shared list. It does not prove this brand owns it.
-
-## The break-even bar
-
-This is the one operators skip and then regret. It is the number every verdict in step 4 is measured against.
-
-| Number | What it is |
-| --- | --- |
-| **AOV** | Average order value |
-| **COGS** | What it costs to fulfil an order |
-| **Break-even ROAS** | The return where you stop making money |
-| **Break-even CPA** | What an order can cost before it stops making money |
-
-Kommerce takes the bar from a figure frozen on the test first, then the brand's unit economics, then an estimate from order value and break-even ROAS. An estimated bar is **marked as assumed**, and every verdict built on it inherits that uncertainty.
-
-Give Kommerce the break-even number, not the client's target. The target sits below break-even by the margin they want to keep, and using it does two invisible things: ideas that were profitable get killed for missing a bar they never had to clear, and the confidence maths is measured against the wrong line, so a pass means less than it looks.
-
-<Warning>
-  The second is worse. It produces winners that do not scale, and you find out after putting real budget behind one. If a client will not give you real COGS, ask for a range and use the pessimistic end.
-</Warning>
+A successful lookup proves the ID is reachable. It does not prove the brand owns it.
 
 ## What still blocks spending
 
-Launch-ready status and the readiness list are separate. Every item on the list is owned by the brand.
+Finishing the three setup steps is not the same as being launch-ready. The readiness list is separate, and every item on it is yours.
 
 **Required:** logo, product photos, website access, Meta partner access, business verification, Meta ad account, payment method.
 
@@ -108,3 +142,13 @@ Launch-ready status and the readiness list are separate. Every item on the list 
 Each moves from missing, to received, to verified. Only verified counts. Business verification and payment method are the two with real external latency, so start business verification before anything else.
 
 Treat the Meta Pixel as required in practice. Without it firing correctly, performance cannot be measured, and every decision made on top of bad tracking is unreliable.
+
+## If you are the operator
+
+The brand record is created before any of the above. Open **Brands**, click **Add a brand**, and enter the name, email and website. The website is worth supplying: it is what the prefill reads. Creating a brand also provisions its workspace, a member-only Slack channel, a ClickUp space and a Drive folder.
+
+<Warning>
+  Always send the invite from Kommerce. A brand that signs up without the one-time code lands unattached, and there is no clean way to re-parent it.
+</Warning>
+
+{/* SCREENSHOT: brands-add-a-brand — the Add a brand form, demo brand only. See images/CAPTURE-LIST.md */}
