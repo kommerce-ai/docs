@@ -65,13 +65,19 @@ Matched versions share one plate and differ only in the words being tested. That
 
 ## Installing them
 
-Let Claude do it. Paste the link to the skill's folder and ask it to install, one skill at a time:
+Where a skill lives depends on which Claude you run it in. This workflow runs in Claude Code — see [where to run this](/setup/kommerce-mcp#where-to-run-this) for why.
+
+### In Claude Code
+
+Paste the link to the skill's folder and ask it to install, one skill at a time:
 
 ```text
 Install this skill: https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/creative-brief-builder
 ```
 
-Ask for the **folder**, not the file. Each skill keeps `references/` and `scripts/` beside its `SKILL.md` and reads them on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Take the `SKILL.md` on its own and the skill loads, then fails partway through with nothing to read.
+Skills live in `~/.claude/skills/<skill-name>/` to be available in every project, or `.claude/skills/<skill-name>/` for a single one. Either way the folder keeps its own `SKILL.md`, `references/` and `scripts/` beside it.
+
+Ask for the **folder**, not the file. Each skill reads those files on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Take the `SKILL.md` on its own and the skill loads, then fails partway through with nothing to read.
 
 The three links:
 
@@ -81,15 +87,23 @@ The three links:
 | `creative-brief-builder` | [`…/creative-brief-builder`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/creative-brief-builder) |
 | `figma-static-generation` | [`…/figma-static-generation`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/figma-static-generation) |
 
-Restart Claude once all three are in.
+Restart once all three are in, then ask which skills are loaded.
 
-### By hand
+Copying the folders in yourself works just as well. Same rule: the folder, not the file.
 
-Copy each skill's whole folder into the directory Claude loads skills from, then restart Claude. Same rule: the folder, not the file.
+### In Claude chat
 
-### Without installing
+A different mechanism. Download the skill's folder, zip it, and upload it at **Customize > Skills** — the **+** button, then **Create skill**, then **Upload a skill**. The folder name inside the zip has to match the skill name. Code execution and file creation have to be switched on first, under **Settings > Capabilities** on a personal plan or **Organization settings > Plugins & skills** on Team and Enterprise.
 
-You can instead paste a link and ask Claude to follow that skill for this run. Nothing is installed, so nothing goes stale — but the link has to be fetched every time, and the skill cannot be called by name.
+A skill uploaded there syncs down into Claude Code under `~/.claude/skills/synced/`. That sync runs one way: Claude Code downloads them and never uploads, so anything you edit in that folder is overwritten the next time it syncs.
+
+<Warning>
+  **Scripts are the catch.** In Claude Code a skill's `scripts/` are executed. On claude.ai skills run inside a code execution environment, but whether a bundled script runs there the way Claude Code runs it is not documented either way. The brief builder depends on `check_brief.py`, so prove that out before you rely on it.
+</Warning>
+
+### Without installing anything
+
+You can instead paste a link and ask Claude to follow that skill for one run. Nothing is installed, so nothing goes stale — but the link has to be fetched every time, and the skill cannot be called by name.
 
 ## Check it worked
 

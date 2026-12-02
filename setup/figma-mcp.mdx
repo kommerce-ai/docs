@@ -1,7 +1,7 @@
 ---
 title: "Connect Claude to Figma"
 sidebarTitle: "2. Connect Figma"
-description: "The connection that lets Claude build on the creative board. Use the remote server, not the desktop one."
+description: "The remote server URL, how to add it, and why the desktop server cannot do this job."
 public: true
 ---
 
@@ -13,27 +13,44 @@ Figma offers two MCP servers, and only one of them works for this.
 
 | | Remote | Desktop |
 | --- | --- | --- |
+| URL | `https://mcp.figma.com/mcp` | `http://127.0.0.1:3845/mcp` |
 | Where it runs | Figma's hosted endpoint | Locally, through the Figma desktop app |
 | Needs the desktop app | No | Yes |
 | **Can write to the canvas** | **Yes** | **No** |
 
-Everything in this workflow writes to the canvas. The desktop server cannot, so the remote server is the one to connect.
+Everything in this workflow writes to the canvas. The desktop server cannot, so the remote server is the one to connect. The local address is here only so you can recognise it and avoid it.
 
 <Warning>
   **Writing outside your own drafts needs a Full seat.** A View seat can read a board and never edit one, so the board generator and the static generator will both stall. Check your seat on the team that owns the brand's board, not just on your personal account.
 </Warning>
 
-## Connecting
+## Adding it in Claude
 
-Add Figma in Claude's [connector directory](https://claude.ai/directory/connectors/figma) and sign in to Figma when prompted. Figma's own [remote server guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) covers the same step and is the page to check if the directory entry has moved.
+Figma is in Claude's [connector directory](https://claude.ai/directory/connectors/figma), so add it from there and sign in when prompted. That is less work than a custom connector and keeps you on whatever Figma currently publishes.
+
+If you would rather add it by URL, it goes in the same place as the Kommerce connection — **Customize > Connectors**, then **Add custom connector** — with `https://mcp.figma.com/mcp` as the URL and sign-in left on. The [full steps](/setup/kommerce-mcp#on-a-personal-plan) are on the previous page.
+
+Figma's own [remote server guide](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/) is the page to check if the directory entry moves. Figma does not publish a Claude desktop click path, and it changes, so follow the directory entry rather than a procedure written down here.
 
 {/* SCREENSHOT: figma-connector-signin — the Figma sign-in prompt raised by Claude. See images/CAPTURE-LIST.md */}
 
-Figma's documentation does not publish a Claude desktop click path, and it changes. Follow the directory entry rather than a procedure written down here.
+## Adding it in Claude Code
+
+```bash
+claude mcp add --transport http figma https://mcp.figma.com/mcp --scope user
+```
+
+Then run `/mcp` in a session to sign in to Figma.
+
+This is the surface the workflow runs in, for the reasons set out in [where to run this](/setup/kommerce-mcp#where-to-run-this).
+
+## ChatGPT
+
+Not verified here. Figma publishes the remote server as a standard endpoint, so it can be added the same way any custom server is, but nobody on the team runs the board work there and the plan limits that apply to the Kommerce connection apply to this one too.
 
 ## Check it worked
 
-Ask Claude which Figma teams you belong to. It should name them, and you should see a Full seat on the team holding the brand's board.
+Ask which Figma teams you belong to. It should name them, and you should see a Full seat on the team holding the brand's board.
 
 ## Two things to know before you start
 

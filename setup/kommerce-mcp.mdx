@@ -1,24 +1,112 @@
 ---
 title: "Connect Claude to Kommerce"
 sidebarTitle: "1. Connect Kommerce"
-description: "The connection that lets Claude read the account and write briefs, creatives and tests."
+description: "The server URL, how to add it in Claude, Claude Code and ChatGPT, and which of them this workflow actually runs in."
 public: true
 ---
 
 This is the connection that gives Claude the account: the brand guide, the products and personas, past tests and learnings, Meta performance, and the ability to write briefs, generate creatives and publish paused ads.
 
-It is the same product with the same rules. Nothing you can do through Claude bypasses a gate the app would have applied.
+It is the same product with the same rules. Nothing you can do through the connection bypasses a gate the app would have applied.
 
-## Connecting
+## The server URL
 
-Add Kommerce as a connector in Claude and complete sign-in. You are asked to approve what the connection may do:
+```text
+https://juno-backend-225924571559.us-central1.run.app/mcp
+```
+
+A streamable HTTP endpoint on standard HTTPS. Sign-in is OAuth against your own Kommerce account, so there is no API key to paste and no header to set. The client sends you to Kommerce to sign in, and you approve the connection there.
+
+## Where to run this
+
+The connection itself works in several clients. The rest of the workflow does not.
+
+| | Claude Code | Claude chat | ChatGPT |
+| --- | --- | --- | --- |
+| **Kommerce connection** | Yes | Yes | Reads only, below Business |
+| **Figma, writing to the canvas** | Yes | Yes | Not verified here |
+| **The three skills** | A folder on disk | Uploaded as a `.zip` | No equivalent |
+| **A skill running its own scripts** | Yes | Not documented | — |
+
+**Run this workflow in Claude Code**, either the CLI or the Code surface of the desktop app. It is the only one of the three where every part is documented to work, and it is what the team runs.
+
+Claude chat is fine for reading an account, asking about performance, or writing copy by hand. The skills are what make it awkward there: they go in as zip files, and a skill that runs a script of its own has no documented behaviour — the brief builder will not deliver a brief that has not passed `check_brief.py`.
+
+ChatGPT is the weakest fit, for a reason worth knowing before you spend time on it. See [below](#adding-it-in-chatgpt).
+
+## Adding it in Claude
+
+Once added, the connection belongs to your Claude account rather than to one device, so it is there in the web app, the desktop app and mobile.
+
+### On a personal plan
+
+Open **Customize > Connectors**, then:
+
+<Steps>
+  <Step title="Add a custom connector">
+    Select **Add**, then **Add custom connector**.
+  </Step>
+  <Step title="Name it and paste the URL">
+    Call it Kommerce and paste the server URL above, then **Continue**.
+  </Step>
+  <Step title="Leave it on sign-in">
+    Kommerce authenticates with OAuth, so keep the sign-in option rather than **No sign in**. There is no key to add under request headers.
+  </Step>
+  <Step title="Add, then connect">
+    Select **Add**, then **Connect**, and sign in to Kommerce when you are sent there.
+  </Step>
+</Steps>
+
+<Note>
+  The dialog's layout varies between accounts. Some show a single screen with the OAuth and header settings under **Advanced**; others walk you through them. The URL and the sign-in choice are the only two things that matter here.
+</Note>
+
+### On Team or Enterprise
+
+A member cannot add it. An Owner adds it once at **Organization settings > Connectors** — **Add**, then **Custom**, then **Web** if asked for a type — and everyone else connects their own account afterwards at **Customize > Connectors**.
+
+### Turning it on in a chat
+
+Adding a connector does not put it in a conversation. Use the **+** button in the chat and switch Kommerce on.
+
+{/* SCREENSHOT: kommerce-connector-approval — the consent screen listing the four scopes. See images/CAPTURE-LIST.md */}
+
+## Adding it in Claude Code
+
+One command:
+
+```bash
+claude mcp add --transport http kommerce https://juno-backend-225924571559.us-central1.run.app/mcp --scope user
+```
+
+`--scope user` makes it available in every project. Without it the server is registered for the current project only, which is rarely what you want here.
+
+It shows as needing authentication until you sign in. Run `/mcp` inside a session to finish that, then confirm with:
+
+```bash
+claude mcp list
+```
+
+## Adding it in ChatGPT
+
+Open [chatgpt.com/plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Give it a name, paste the server URL under **Connection**, set up authentication, tick **I understand and want to continue**, and select **Create as a plugin**. Install the plugin it creates.
+
+In a new conversation, type **@** and pick it.
+
+<Warning>
+  **On ChatGPT, writing needs a Business or Enterprise/Edu plan.** OpenAI's own documentation limits Pro accounts to reading and fetching. A Pro account can read a brand, but cannot write a brief, generate a creative or publish an ad, which is most of this workflow. Plus is not mentioned either way. Custom servers there are also web-only, with no mobile support.
+</Warning>
+
+Selection applies to the message you use it in, not to the whole conversation, so mention it again on a follow-up that needs fresh data or another action.
+
+## What you are approving
+
+Whichever client you use, sign-in asks you to approve what the connection may do:
 
 - Read the brand guide, products, personas, briefs, creatives and landing pages
 - Read Meta ad performance
 - Comment on, review and approve creatives and landing pages
 - Review and approve work
-
-{/* SCREENSHOT: kommerce-connector-approval — the consent screen listing the four scopes. See images/CAPTURE-LIST.md */}
 
 ### If sign-in fails
 
@@ -26,12 +114,14 @@ Two messages tell you which side the problem is on.
 
 | Message | Means | Do |
 | --- | --- | --- |
-| *"Could not reach Kommerce."* | Network | Check your connection and start again from Claude |
-| *"Could not check this account."* | Kommerce side | Wait a minute and start again from Claude |
+| *"Could not reach Kommerce."* | Network | Check your connection and start again from the client |
+| *"Could not check this account."* | Kommerce side | Wait a minute and start again from the client |
+
+One more thing to rule out in Claude: the URL has to be reachable on the public internet over standard HTTPS. Claude will not connect to a URL that names a different port.
 
 ## Say which brand first
 
-Everything is scoped to one brand at a time. Name the brand before anything else, or Claude is guessing, and guessing across brands is the thing this is built to prevent.
+Everything is scoped to one brand at a time. Name the brand before anything else, or you are relying on a guess, and guessing across brands is the thing this is built to prevent.
 
 <Note>
   Ask it to read the brand guide before it writes copy, and the performance evidence before it proposes an angle. The account already knows what converts. That is the difference between a useful draft and a generic one.
@@ -52,4 +142,4 @@ Everything is scoped to one brand at a time. Name the brand before anything else
 
 ## Check it worked
 
-Ask Claude to list your brands. If the brand you want comes back, the connection is live and scoped correctly.
+Ask it to list your brands. If the brand you want comes back, the connection is live and scoped correctly.
