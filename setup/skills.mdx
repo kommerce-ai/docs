@@ -5,12 +5,16 @@ description: "The three procedures this workflow runs, what each one does, and h
 public: true
 ---
 
-Three procedures drive everything here. They are markdown files that Claude reads and follows, kept in the Kommerce library.
+Three procedures drive everything here. They are markdown files that Claude reads and follows, kept in the Kommerce library:
+
+**[github.com/kommerce-ai/kommerce-library](https://github.com/kommerce-ai/kommerce-library)**
+
+The library is public, so you need no account to read it and nothing to request. All three live under [`creative-generation/skills/`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills).
 
 Install all three. The board generator runs once per brand and the other two run on every test, but the static generator calls the brief builder directly, so a missing brief builder stops a run that never mentioned it.
 
 <Note>
-  The library is a private repository. Access comes with your operator account. If you cannot open it, ask your operator lead rather than working from a copy someone sent you — a stale copy is worse than none, because it still runs.
+  Take the skills from the library itself rather than from a copy someone sent you. A stale copy is worse than none, because it still runs.
 </Note>
 
 ## figma-board-generation
@@ -59,15 +63,33 @@ How a run goes:
 
 Matched versions share one plate and differ only in the words being tested. That is what keeps the test a fair one: if the picture changed too, you would not know which change moved the number.
 
-## Installing one
+## Installing them
 
-Copy the skill's **whole folder** into the directory Claude loads skills from, then restart Claude.
+Let Claude do it. Paste the link to the skill's folder and ask it to install, one skill at a time:
 
-<Warning>
-  **Copy the folder, not just `SKILL.md`.** Each skill keeps `references/` and `scripts/` alongside it and reads them on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Copy the file on its own and the skill loads, then fails partway through with nothing to read.
-</Warning>
+```text
+Install this skill: https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/creative-brief-builder
+```
 
-You can also point Claude at the library repository and name the skill you want. That saves installing anything, but the repository has to be reachable every time.
+Ask for the **folder**, not the file. Each skill keeps `references/` and `scripts/` beside its `SKILL.md` and reads them on every run. The brief builder reads four reference files before it writes a word, and it will not deliver a brief that has not passed `check_brief.py`. Take the `SKILL.md` on its own and the skill loads, then fails partway through with nothing to read.
+
+The three links:
+
+| Skill | Folder |
+| --- | --- |
+| `figma-board-generation` | [`…/figma-board-generation`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/figma-board-generation) |
+| `creative-brief-builder` | [`…/creative-brief-builder`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/creative-brief-builder) |
+| `figma-static-generation` | [`…/figma-static-generation`](https://github.com/kommerce-ai/kommerce-library/tree/main/creative-generation/skills/figma-static-generation) |
+
+Restart Claude once all three are in.
+
+### By hand
+
+Copy each skill's whole folder into the directory Claude loads skills from, then restart Claude. Same rule: the folder, not the file.
+
+### Without installing
+
+You can instead paste a link and ask Claude to follow that skill for this run. Nothing is installed, so nothing goes stale — but the link has to be fetched every time, and the skill cannot be called by name.
 
 ## Check it worked
 
